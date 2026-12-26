@@ -31,7 +31,8 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Runtime dependencies stay at `next`, `react` and `react-dom`. No CSS framework, MDX, Markdown library or UI kit. Ask before adding any dependency, including dev dependencies.
 - No client code of our own: no `'use client'`, no `error.tsx`, no client-side state. Pages are Server Components.
 - No `proxy.ts`. Static routing logic, redirects, rewrites and headers belong in `next.config.ts`.
-- Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Static is the default, not a goal: the content is the same for everyone. Read the request only in a Route Handler whose answer depends on it, such as search, and ask before adding one. Pages do not read `cookies()` or `headers()`.
+- Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Static is the default, not a goal: the content is the same for everyone. Read the request only where the answer depends on it: the Route Handlers `/.well-known/search` and `/mcp`, and the results on `/search`, which read `searchParams` inside `<Suspense>`. Ask before adding another. Pages do not read `cookies()` or `headers()`.
+- `src/lib/mcp.ts` implements the MCP protocol by hand, without the SDK. Check a change against the specification, for revision 2026-07-28 and for the older ones that start with `initialize`. The WebMCP tool is the search form (`src/components/search-form.tsx`), with attributes only.
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
 - Plain CSS in `src/styles/global.css`. Write colors in OKLCH, with the lightness in percent. Use hex only in `next/og`, which rejects `oklch()`, and in `manifest.ts`. Keep light/dark mode (`prefers-color-scheme`), print styles, and two fonts only, loaded with `next/font/google` in `src/app/layout.tsx`: DM Mono for text, weights 400 and 500 (it has no bold), and Cascadia Code for code blocks and inline code. `next/og` cannot read WOFF2, so Open Graph images and the icon use the TTF files in `src/fonts/`.
 - Biome enforces code style. When a new convention is agreed, find the Biome rule for it (nursery included) or write a small GritQL plugin in `biome/`, and check that a wrong sample fails.
@@ -74,6 +75,9 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 After `bun run build && PORT=3000 bun run start`, check:
 
 - `/<module>/<slug>.md` and `curl -H 'Accept: text/markdown'` on `/`, `/<module>` and `/<module>/<slug>` return `text/markdown` with `Vary: Accept`
+- `/.well-known/search?q=cache` returns `text/markdown` that starts with `# Search results`, and 400 without `q`; `/search?q=cache` lists results
+- `POST /mcp` answers `initialize`, `tools/list` and `tools/call`, also with the `_meta` and headers of revision 2026-07-28; `GET /mcp` returns 405 and a foreign `Origin` 403
+- `/.well-known/ai-catalog.json` points to `/mcp/server-card`, which returns `application/mcp-server-card+json`; `/.well-known/api-catalog` returns `application/linkset+json` and points to `/openapi.json`
 - `/nope`, `/<module>/nope` and `/<module>/<slug>/extra` return HTTP 404
 - `/<old-pillar>/<slug>` and its `.md` return a 308 to the module URL (`src/lib/legacy-urls.ts`)
 - HTML responses carry `Content-Security-Policy`, `Strict-Transport-Security` and `X-Content-Type-Options`; page HTML also carries `Link: <…md>; rel="alternate"`

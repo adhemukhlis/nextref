@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs'
 import { join } from 'node:path'
 
 import { legacyModules, legacyPages } from './src/lib/legacy-urls'
-import { modules } from './src/lib/site'
+import { modules, site } from './src/lib/site'
 
 import type { NextConfig } from 'next'
 
@@ -87,6 +87,10 @@ const nextConfig: NextConfig = {
 				}
 			: {}),
 	},
+	// Bake the origin into routes that run per request too; the runtime environment does not have SITE_URL.
+	env: {
+		SITE_URL: site.url,
+	},
 	output: 'standalone',
 	// Content is read at build; include it so on-demand 404 handling never misses it.
 	outputFileTracingIncludes: {
@@ -153,7 +157,8 @@ const nextConfig: NextConfig = {
 				headers: [
 					{
 						key: 'Link',
-						value: '</llms.txt>; rel="alternate describedby"; type="text/plain"',
+						value:
+							'</llms.txt>; rel="alternate describedby"; type="text/plain", </.well-known/ai-catalog.json>; rel="ai-catalog"; type="application/ai-catalog+json", </.well-known/api-catalog>; rel="api-catalog"; type="application/linkset+json"',
 					},
 				],
 				missing: acceptsMarkdown,
@@ -237,6 +242,11 @@ const nextConfig: NextConfig = {
 					destination: '/md/:module',
 					has: acceptsMarkdown,
 					source: `/:module(${oneOf(Object.keys(slugsByModule))})`,
+				},
+				{
+					destination: '/.well-known/search',
+					has: acceptsMarkdown,
+					source: '/search',
 				},
 				{
 					destination: '/md',

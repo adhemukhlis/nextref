@@ -1,7 +1,9 @@
 import { Cascadia_Code, DM_Mono } from 'next/font/google'
 import Link from 'next/link'
 
-import { modules, site } from '@/lib/site'
+import { SearchForm } from '@/components/search-form'
+import { searchPath } from '@/lib/search'
+import { absoluteUrl, modules, site } from '@/lib/site'
 import '@/styles/global.css'
 
 import type { Metadata, Route, Viewport } from 'next'
@@ -53,6 +55,13 @@ export const metadata: Metadata = {
 		type: 'website',
 		url: '/',
 	},
+	// Tells an agent that reads HTML where to search: https://developers.cloudflare.com/ai-search/how-to/search-for-agents/
+	other: {
+		'agent:endpoint': absoluteUrl(`${searchPath}?q={query}`),
+		'agent:instructions':
+			'Use this search API to find relevant pages across this site with keywords or a question, instead of crawling individual pages. Results are returned in Markdown.',
+		'agent:method': 'GET',
+	},
 	robots: {
 		follow: true,
 		index: true,
@@ -97,6 +106,7 @@ export default function RootLayout({ children }: { children: ReactNode }): React
 						href="/">
 						{site.name}
 					</Link>
+					<SearchForm />
 					<a
 						className="repo"
 						href={site.repository}>
@@ -121,8 +131,8 @@ export default function RootLayout({ children }: { children: ReactNode }): React
 						{site.disclaimer} Targets Next.js {site.nextVersion}. Content updated <time dateTime={site.contentUpdated}>{site.contentUpdated}</time>.
 					</p>
 					<p>
-						For agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/index.json">index.json</a> · any page as <code>.md</code> ·{' '}
-						<Link href="/evals">Does it help?</Link>
+						For agents: <a href="/llms.txt">llms.txt</a> · <a href="/llms-full.txt">llms-full.txt</a> · <a href="/index.json">index.json</a> · <code>/mcp</code> · any page as{' '}
+						<code>.md</code> · <Link href="/evals">Does it help?</Link>
 					</p>
 				</footer>
 			</body>
