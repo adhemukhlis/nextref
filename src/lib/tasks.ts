@@ -30,9 +30,10 @@ export const tasks: readonly Task[] = [
 	{
 		pages: [
 			'foundations/mental-model',
+			'data/streaming-suspense',
 			'caching/static-shell-ppr',
 		],
-		task: 'Decide what is static and what is dynamic',
+		task: 'Choose static, cached or dynamic for each part of a page, or split a page that looks dynamic',
 	},
 	{
 		pages: [

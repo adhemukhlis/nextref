@@ -13,7 +13,7 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bun run check:links`: external links in `content/` resolve (network; weekly in CI)
 - `bun run docs:inventory`: diff the official docs index against `docs/syllabus-inventory.tsv` (run on each Next.js release)
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
-- `bun run build`: production build. Every route must stay prerendered (○, ● or ◐ in the route table, never ƒ)
+- `bun run build`: production build. Pages, Markdown and `llms.txt` stay prerendered (○, ● or ◐ in the route table). `ƒ` is only for an endpoint whose answer depends on the request
 - `bun run export`: static snapshot to `out/`, after a build
 - `bun scripts/eval.ts`: agent evaluation; see README.md. It spends the maintainer's usage, so ask before running `run` or `all`
 
@@ -31,7 +31,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - Runtime dependencies stay at `next`, `react` and `react-dom`. No CSS framework, MDX, Markdown library or UI kit. Ask before adding any dependency, including dev dependencies.
 - No client code of our own: no `'use client'`, no `error.tsx`, no client-side state. Pages are Server Components.
 - No `proxy.ts`. Static routing logic, redirects, rewrites and headers belong in `next.config.ts`.
-- Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Do not read `cookies()`, `headers()` or the request in pages or Route Handlers, because that makes them dynamic.
+- Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Static is the default, not a goal: the content is the same for everyone. Read the request only in a Route Handler whose answer depends on it, such as search, and ask before adding one. Pages do not read `cookies()` or `headers()`.
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
 - Plain CSS in `src/styles/global.css`. Write colors in OKLCH, with the lightness in percent. Use hex only in `next/og`, which rejects `oklch()`, and in `manifest.ts`. Keep light/dark mode (`prefers-color-scheme`), print styles, and two fonts only, loaded with `next/font/google` in `src/app/layout.tsx`: DM Mono for text, weights 400 and 500 (it has no bold), and Cascadia Code for code blocks and inline code. `next/og` cannot read WOFF2, so Open Graph images and the icon use the TTF files in `src/fonts/`.
 - Biome enforces code style. When a new convention is agreed, find the Biome rule for it (nursery included) or write a small GritQL plugin in `biome/`, and check that a wrong sample fails.

@@ -1,31 +1,30 @@
 ---
 title: Mental Model
-description: Static and dynamic are decided per component, not per route; know when each part of a page runs
+description: Choose static, cached, streamed or client per component, so one dynamic part never makes a page dynamic
 order: 4
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
-A route is not static or dynamic. Each component is, and one response carries both.
+Static is not the goal; the right choice for each component is. One response carries them all.
 
 ## Rules
 
-- Ask of every component: does it need the request, or data that must be fresh? If not, it belongs in the **static shell**.
-- Treat uncached async work as request-time work. Nothing is cached until you write `'use cache'`.
-- Give each async read one of two answers: cache it, or put it under `<Suspense>` and stream it.
-- Read request data as deep in the tree as possible; everything above it can prerender.
+- Decide per component, from what it shows, never for the whole route.
+- When a page looks dynamic, find the component that needs the request, move the read into it and give it its own `<Suspense>`. The rest prerenders.
+- Give each async read one of two answers: cache it, or stream it. Nothing is cached until you write `'use cache'`.
+- Do not serve stale or shared data only to keep a page static.
 - Render on the server by default, and send JavaScript only for interaction.
 
 ## Decision
 
-| Component | Runs at | Arrives in |
+| It shows | Use | Runs |
 | --- | --- | --- |
-| Pure, sync or module-scope work | Build | Static shell |
-| `'use cache'` without request input | Build, then on revalidation | Static shell |
-| Uncached fetch or query | Every request | Stream |
-| `cookies()`, `headers()`, `searchParams`, unknown `params` | Every request | Stream |
-| `Date.now()`, `Math.random()` after `await io()` | Every request | Stream |
-
-On a client navigation, output arrives in stages: the prefetched **App Shell** (no URL data), an optional per-link prefetch, then the navigation itself.
+| The same for everyone until the next deploy | Plain Server Component | At build |
+| Shared data that may be a little old | `'use cache'` with `cacheLife` | At build, then on revalidation |
+| Shared data that must be current | Uncached read in `<Suspense>` | Every request |
+| This visitor, or `searchParams` | Request read in `<Suspense>` | Every request |
+| State that changes in the browser | Client Component | Prerender, then browser |
+| No UI: search API, webhook | Route Handler | Every request, if it reads one |
 
 ## Snippet
 
@@ -67,5 +66,5 @@ export default function Page() {
 ## Sources
 
 - [Rendering philosophy](https://nextjs.org/docs/app/guides/rendering-philosophy)
+- [Streaming](https://nextjs.org/docs/app/guides/streaming)
 - [Caching](https://nextjs.org/docs/app/getting-started/caching)
-- [Glossary](https://nextjs.org/docs/app/glossary)

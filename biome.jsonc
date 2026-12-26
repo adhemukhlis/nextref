@@ -1184,7 +1184,7 @@
 							"level": "error",
 							"options": {
 								"paths": {
-									"next/headers": "Reading the request makes a route dynamic; every route here is prerendered.",
+									"next/headers": "Pages here are the same for everyone. A Route Handler that needs the request reads it from its argument.",
 									"node:crypto": {
 										"importNames": [
 											"randomUUID"

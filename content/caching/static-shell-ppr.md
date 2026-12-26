@@ -2,18 +2,18 @@
 title: Static Shell and PPR
 description: Prerender a static shell, stream the rest with Suspense, and decide when to turn on Partial Prefetching
 order: 4
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
-With Cache Components every page uses PPR. Decide per region: static, cached or streamed.
+With Cache Components every page uses PPR. Decide per region.
 
 ## Rules
 
-- Keep data-free UI outside `<Suspense>` so it lands in the **static shell**.
+- Keep data-free UI outside `<Suspense>`, in the **static shell**.
 - Read `params`, `searchParams`, `cookies()`, `headers()` or uncached data only below a `<Suspense>`.
 - Add `'use cache'` with `cacheLife` to reusable reads so they prerender instead of streaming.
-- Wrap the smallest suspending region; match the skeleton size.
-- Always set `partialPrefetching` explicitly; unset behaves like `false` and logs a warning.
+- Wrap the smallest region; match the skeleton size.
+- Always set `partialPrefetching`; unset acts like `false` and logs a warning.
 
 ## Decision
 
@@ -60,7 +60,7 @@ export default function Page(props: Props) {
 
 ## Gotchas
 
-- In the build output `○` is static, `◐` is a shell plus streaming, and `ƒ` has no shell: add a boundary or a cache.
+- In the build output `○` is static, `◐` is a shell plus streaming, and `ƒ` has no shell. That suits a Route Handler that reads the request; on a page, add a boundary or a cache.
 - `prefetch={true}` can cost one server call per visible link.
 
 ## Sources

@@ -1,19 +1,19 @@
 ---
 title: Route Handlers
-description: Use route.ts for webhooks, feeds and external clients, validate every input, and keep GET prerendered
+description: Use route.ts for webhooks, feeds and external clients, validate every input, and prerender a GET that needs no request
 order: 1
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
-Decides when to add an HTTP endpoint and how to keep it safe.
+When to add an HTTP endpoint, and how to keep it safe.
 
 ## Rules
 
-- Use a **Route Handler** for webhooks, feeds, files and external clients; use Server Actions for your own UI's mutations.
+- Use a **Route Handler** for webhooks, feeds, files and external clients; Server Actions for your own UI.
 - Export HTTP verbs from `route.ts`; type the context with `RouteContext<'/path/[id]'>` and await `params`.
 - Take the Web `Request` and return `Response.json()`; use `NextRequest` only for `nextUrl` or `cookies`.
 - Authenticate the caller, then validate the body with Valibot; every handler is public.
-- Keep a `GET` prerendered: no request reads, and slow data in a `'use cache'` helper.
+- Read the request in a `GET` only if the answer depends on it, as in a search; else let it prerender.
 - After a write, call `revalidateTag(tag, 'max')`; `updateTag` works only in Server Actions.
 
 ## Do / Don't
@@ -21,7 +21,7 @@ Decides when to add an HTTP endpoint and how to keep it safe.
 | Do | Don't |
 | --- | --- |
 | Call the data layer from a Server Component | `fetch('/api/...')` from your own server code |
-| Put `'use cache'` in a helper function | Put it in the handler body |
+| Put `'use cache'` in a helper | Put it in the handler body |
 | Link with a plain `<a>` | `<Link>` to a handler |
 
 ## Snippet

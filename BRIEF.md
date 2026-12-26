@@ -131,16 +131,19 @@ Done when the results page exists and the run is repeatable.
 ### Ongoing
 
 - On each Next.js release: run the docs inventory script, update the syllabus and the affected pages, bump `site.nextVersion`.
-- Keep the site itself an example of its rules: no experimental flags, no ignored build errors, every route static.
+- Keep the site itself an example of its rules: no experimental flags, no ignored build errors, and each route static or dynamic by what it serves.
 
 ## Not doing
 
 - Becoming a full mirror of the Next.js docs. A page exists only if it carries a decision or a rule.
 - Presenting alternatives as equals. Each decision has one recommended way; others appear only as "don't".
 - Legacy conventions: Pages Router, `middleware.ts`, the legacy segment config (`dynamic`, `revalidate`, `fetchCache`), or migration paths to the modern APIs.
-- Hosting an MCP server or any endpoint that needs POST or per-request work, because every route must stay prerendered. (Recommending the Next.js MCP server to readers is fine.)
-- Search, comments, analytics or anything else that needs client code.
+- Comments, analytics or anything else that needs client code.
 - New runtime dependencies. Tooling is written as Bun scripts using what is already installed; ask before adding anything.
+
+## Not yet
+
+- Search and an MCP server. Dynamic endpoints are allowed, but `llms.txt` is enough for about 60 pages. Reconsider when the page count grows or the evaluation shows agents picking the wrong pages.
 
 ## Settled
 
