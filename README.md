@@ -88,7 +88,7 @@ To point a team's agents at it, add this line to their `AGENTS.md` or `CLAUDE.md
 
 To install the same pages as a skill, for agents without network access: `bunx skills add https://nextcontext.vercel.app`. An installed skill is a copy; add it again to update. Prefer the `AGENTS.md` line where the network allows it.
 
-A page's `rev` is a hash of its source file. It appears in `llms.txt`, `index.json` and the page's Markdown, so an agent can tell whether a saved copy is outdated. `robots.txt` allows AI crawlers by name.
+A page's `rev` is a hash of its source file. It appears in `llms.txt`, `index.json` and the page's Markdown, so an agent can tell whether a saved copy is outdated. `robots.txt` allows AI crawlers by name. Its `Content-Signal` lines allow search, AI input and training.
 
 ## Run locally
 
@@ -164,7 +164,7 @@ A snapshot loses everything that needs a server:
 
 ### CDN in front
 
-Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. HTML responses do not: Next.js sets their `Vary` header itself and overwrites `Vary` from `headers()`. A CDN must therefore key its cache on `Accept` for `/`, `/<module>` and `/<module>/<slug>`, or it may serve HTML to agents. The `.md` URLs are not affected.
+Markdown responses to `Accept: text/markdown` carry `Vary: Accept`. The Route Handlers set it, because on Vercel Next.js replaces a `Vary` from `headers()` on prerendered routes. HTML responses do not carry it: Next.js sets their `Vary` header itself. A CDN must therefore key its cache on `Accept` for `/`, `/<module>` and `/<module>/<slug>`, or it may serve HTML to agents. The `.md` URLs are not affected.
 
 ## How it works
 
@@ -184,10 +184,10 @@ scripts/export-static.ts       static snapshot
 How a request is served:
 
 1. `redirects()` sends the old pillar URLs (HTML, `.md` and `llms.txt`) to their module URLs with a 308.
-2. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handler `/md/[module]/[slug]`.
+2. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handlers under `/md`.
 3. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
 4. `afterFiles` rewrites send any unknown module or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
-5. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others), `Vary: Accept` on negotiated paths and a `Link: <…md>; rel="alternate"` header on HTML pages come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
+5. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others) and a `Link` header on HTML pages, to their Markdown version and to `llms.txt`, come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
 
 The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap scripts. A nonce-based CSP would force every page to render dynamically and lose the static shell.
 

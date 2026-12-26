@@ -106,7 +106,7 @@ export default async function DocPage({ params }: PageProps<'/[module]/[slug]'>)
 			<h1>{doc.title}</h1>
 			<p className="lead">{doc.description}</p>
 			<p className="meta">
-				~{doc.tokens} tokens · <a href={doc.markdownPath}>View as Markdown</a> · updated <time dateTime={doc.updated}>{doc.updated}</time>
+				~{doc.tokens} tokens · <a href={doc.markdownPath}>View as Markdown</a> · <a href="/llms.txt">Index for agents</a> · updated <time dateTime={doc.updated}>{doc.updated}</time>
 			</p>
 			<Markdown source={doc.body} />
 			<nav

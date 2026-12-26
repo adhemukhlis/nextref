@@ -8,6 +8,11 @@ export function textResponse(body: string, type: keyof typeof textTypes, canonic
 	const headers: Record<string, string> = {
 		'Content-Type': textTypes[type],
 	}
+	// Markdown is also served at the HTML URL. Set `Vary` here and not in next.config.ts: for prerendered
+	// routes on Vercel, Next.js replaces a `Vary` from `headers()` and keeps only the one of the response.
+	if (type === 'markdown') {
+		headers.Vary = 'Accept'
+	}
 	if (canonical) {
 		headers.Link = `<${canonical}>; rel="canonical"`
 	}

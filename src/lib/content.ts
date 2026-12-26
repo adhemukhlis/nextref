@@ -55,9 +55,14 @@ function parseFrontmatter(
 	}
 }
 
-function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>, link: (path: string) => string): string {
+function toMarkdown(doc: Omit<Doc, 'markdown' | 'tokens'>, link: (path: string) => string, pointer = ''): string {
 	const body = doc.body.replace(/\]\((\/[^)]+)\)/g, (_, path: string) => `](${link(path)}.md)`)
-	return `# ${doc.title}\n\n> ${doc.description}\n\nCanonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated} (rev ${doc.rev})\n\n${body}\n`
+	return `# ${doc.title}\n\n> ${doc.description}\n\n${pointer}Canonical: ${absoluteUrl(doc.path)}\nUpdated: ${doc.updated} (rev ${doc.rev})\n\n${body}\n`
+}
+
+/** The page inside a pack, which already links the index or is the index. */
+function packMarkdown(doc: Doc): string {
+	return toMarkdown(doc, absoluteUrl)
 }
 
 /** The page for a local copy, where links point to files two levels below the root of the copy. */
@@ -87,7 +92,8 @@ function loadDocs(): Doc[] {
 				updated: data.updated ?? site.contentUpdated,
 			}
 			// Site links become absolute Markdown URLs, so an agent can follow them from any copy of the page.
-			const markdown = toMarkdown(base, absoluteUrl)
+			// The pointer leads an agent that landed on this page to all the others.
+			const markdown = toMarkdown(base, absoluteUrl, `Index of all pages: ${absoluteUrl('/llms.txt')}\n`)
 			docs.push({
 				...base,
 				markdown,
@@ -157,9 +163,9 @@ export function llmsIndex(): string {
 
 export function llmsModule(module: Module): string {
 	const moduleDocs = getModuleDocs(module.slug)
-	return `# ${site.name}: ${module.title}\n\n> ${module.summary}\n\nScoped context pack for Next.js ${site.nextVersion}. Full index: ${absoluteUrl('/llms.txt')}\n\n${moduleDocs.map((doc) => doc.markdown).join('\n---\n\n')}`
+	return `# ${site.name}: ${module.title}\n\n> ${module.summary}\n\nScoped context pack for Next.js ${site.nextVersion}. Full index: ${absoluteUrl('/llms.txt')}\n\n${moduleDocs.map(packMarkdown).join('\n---\n\n')}`
 }
 
 export function llmsFull(): string {
-	return `# ${site.name}\n\n> ${site.description}\n\n${site.disclaimer} Content updated ${site.contentUpdated}.\n\n${docs.map((doc) => doc.markdown).join('\n---\n\n')}`
+	return `# ${site.name}\n\n> ${site.description}\n\n${site.disclaimer} Content updated ${site.contentUpdated}.\n\n${docs.map(packMarkdown).join('\n---\n\n')}`
 }
