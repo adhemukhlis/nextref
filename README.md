@@ -116,8 +116,14 @@ Checks (CI runs the same ones on pushes and pull requests to `main`):
 bunx biome ci .      # lint and format (Biome)
 bun run check        # Biome rule list + content lint + snippet typecheck and lint
 bun run typecheck    # route types + TypeScript 7
+bun run test         # unit tests in src/ (bun test)
 bun run build
+bun run test:e2e     # browser tests in e2e/ (Playwright, headless)
 ```
+
+The browser tests build the site, serve it on port 3000 and open it in the installed Chrome, so stop the dev server first. `bun run test:e2e:ui` opens them in the Playwright UI.
+
+`.mcp.json` gives coding agents three MCP servers, all run with `bunx`: Chrome DevTools (performance traces, Lighthouse), Next.js DevTools (errors and routes of the running dev server) and Playwright (control of a page).
 
 A weekly workflow also runs `bun run check:links` (source links resolve) and `bun run docs:inventory` (official docs pages added or removed since `docs/syllabus-inventory.tsv`).
 

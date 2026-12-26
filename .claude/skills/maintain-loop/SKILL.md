@@ -21,7 +21,7 @@ Pages exist to be followed by agents, so a wrong claim costs more than an old on
 1. Read `AGENTS.md` and `docs/maintenance.md`, if it exists. It holds the last pass and the suggestions the maintainer declined; do not raise those again unless their reason no longer holds.
 2. Be on `development` with a clean tree. If there are uncommitted changes, stop and ask.
 3. `git fetch origin && git merge --ff-only origin/main`. If it fails, stop and report.
-4. `bun install --frozen-lockfile`, then run the four checks from `AGENTS.md`. Fix a failure first, or you cannot tell what this pass broke.
+4. `bun install --frozen-lockfile`, then run the checks from `AGENTS.md`. Fix a failure first, or you cannot tell what this pass broke.
 
 ## 2. Detect
 
@@ -29,7 +29,7 @@ Read only. Run what does not depend on each other in parallel.
 
 | Area | How |
 | --- | --- |
-| updates | `bun outdated`, `bun audit`, `npm view next dist-tags`. Then the versions that no lockfile covers: `packageManager` in `package.json`, the base images in `Dockerfile`, the actions in `.github/workflows/` |
+| updates | `bun outdated`, `bun audit`, `npm view next dist-tags`. Then the versions that no lockfile covers: `packageManager` in `package.json`, the base images in `Dockerfile`, the servers in `.mcp.json`, the actions in `.github/workflows/` |
 | features | `bun run docs:inventory`, the Next.js release notes since the last pass, and the docs diff in [references/next-release.md](references/next-release.md) |
 | deprecated | `bun run check:links`, removed pages in the inventory, new `legacy` or `deprecated` marks in the docs diff, and build and typecheck warnings |
 | improve | [references/review.md](references/review.md) |
@@ -72,7 +72,7 @@ For each changed page, set `updated`, and `site.contentUpdated` in `src/lib/site
 
 ## 5. Verify
 
-Run the four checks from `AGENTS.md`, then its "Verifying behaviour" list when `next.config.ts`, `src/` or Next.js changed. For a changed guide, follow its `## Check` list in a scratch app.
+Run the checks from `AGENTS.md`, then its "Verifying behaviour" list when `next.config.ts`, `src/` or Next.js changed. For a changed guide, follow its `## Check` list in a scratch app.
 
 Compare the route table with the one before the pass: a route that became `ƒ` is a regression.
 

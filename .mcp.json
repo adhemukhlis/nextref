@@ -1,0 +1,35 @@
+{
+	"mcpServers": {
+		"chrome-devtools": {
+			"args": [
+				"--bun",
+				"chrome-devtools-mcp@1.17.0",
+				"--headless",
+				"--isolated",
+				"--no-usage-statistics",
+				"--no-performance-crux"
+			],
+			"command": "bunx"
+		},
+		"next-devtools": {
+			"args": [
+				"--bun",
+				"next-devtools-mcp@0.4.2"
+			],
+			"command": "bunx",
+			"env": {
+				"NEXT_TELEMETRY_DISABLED": "1"
+			}
+		},
+		"playwright": {
+			"args": [
+				"--bun",
+				"@playwright/mcp@0.0.88",
+				"--browser=chrome",
+				"--headless",
+				"--isolated"
+			],
+			"command": "bunx"
+		}
+	}
+}
