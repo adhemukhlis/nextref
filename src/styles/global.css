@@ -1,24 +1,24 @@
 :root {
-	--bg: #fafafa;
-	--fg: #111111;
-	--muted: #5c5c5c;
-	--border: #e2e2e2;
-	--surface: #ffffff;
-	--code-bg: #f0f0f0;
-	--accent: #154fc3;
+	--bg: oklch(98.5% 0 0);
+	--fg: oklch(17.8% 0 0);
+	--muted: oklch(47.5% 0 0);
+	--border: oklch(91.3% 0 0);
+	--surface: oklch(100% 0 0);
+	--code-bg: oklch(95.5% 0 0);
+	--accent: oklch(47% 0.19 262);
 	--measure: 46rem;
 	color-scheme: light dark;
 }
 
 @media (prefers-color-scheme: dark) {
 	:root {
-		--bg: #111111;
-		--fg: #ededed;
-		--muted: #a0a0a0;
-		--border: #2c2c2c;
-		--surface: #191919;
-		--code-bg: #1f1f1f;
-		--accent: #84aefa;
+		--bg: oklch(17.8% 0 0);
+		--fg: oklch(94.6% 0 0);
+		--muted: oklch(70.6% 0 0);
+		--border: oklch(29.3% 0 0);
+		--surface: oklch(21.3% 0 0);
+		--code-bg: oklch(23.9% 0 0);
+		--accent: oklch(75% 0.12 262);
 	}
 }
 
@@ -311,10 +311,10 @@ th {
 
 @media print {
 	:root {
-		--bg: #ffffff;
-		--fg: #000000;
-		--muted: #333333;
-		--code-bg: #ffffff;
+		--bg: oklch(100% 0 0);
+		--fg: oklch(0% 0 0);
+		--muted: oklch(32.1% 0 0);
+		--code-bg: oklch(100% 0 0);
 	}
 
 	.site-header nav,

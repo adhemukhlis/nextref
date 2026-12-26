@@ -70,11 +70,11 @@ export const viewport: Viewport = {
 	colorScheme: 'light dark',
 	themeColor: [
 		{
-			color: '#fafafa',
+			color: 'oklch(98.5% 0 0)',
 			media: '(prefers-color-scheme: light)',
 		},
 		{
-			color: '#111111',
+			color: 'oklch(17.8% 0 0)',
 			media: '(prefers-color-scheme: dark)',
 		},
 	],
