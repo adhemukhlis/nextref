@@ -138,6 +138,24 @@ const banned: [
 	],
 ]
 
+/** Words that docs/glossary.md replaces with one term. */
+const avoidedWords = readFileSync(join(root, 'docs', 'glossary.md'), 'utf8')
+	.split('\n')
+	.filter((line) => line.startsWith('| '))
+	.slice(2)
+	.flatMap((line) => {
+		const [, term, , avoid] = line.split('|').map((cell) => cell.trim())
+		return avoid
+			.split(',')
+			.map((word) => word.trim())
+			.filter((word) => word !== '-')
+			.map((word) => ({
+				pattern: new RegExp(`\\b${word}\\b`, 'i'),
+				term,
+				word,
+			}))
+	})
+
 type Problem = {
 	file: string
 	line: number
@@ -263,6 +281,13 @@ function checkFile(path: string): void {
 		const prose = line.replace(/`[^`]*`/g, '``')
 		if (/<\/?[a-zA-Z]/.test(prose)) {
 			report(file, lineNo, 'HTML is not supported; wrap tags in inline code')
+		}
+		if (section !== 'Sources') {
+			for (const { pattern, term, word } of avoidedWords) {
+				if (pattern.test(prose)) {
+					report(file, lineNo, `"${word}" is "${term}" in docs/glossary.md`)
+				}
+			}
 		}
 		if (/!\[/.test(prose)) {
 			report(file, lineNo, 'images are not supported')

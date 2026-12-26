@@ -2,7 +2,7 @@
 title: View Transitions and UI State
 description: Animate navigations with React ViewTransition, and decide what state survives when a page is hidden
 order: 5
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 Next.js hides the last pages instead of unmounting them. Decide what may survive, and animate only what explains the change.
@@ -14,7 +14,7 @@ Next.js hides the last pages instead of unmounting them. Decide what may survive
 - Put page animations in `page.tsx`; layouts stay mounted.
 - Turn animations off under `prefers-reduced-motion`.
 - Keep drafts, filters and scroll. Close menus and dialogs in a `useLayoutEffect` cleanup.
-- Key user-specific forms by user id, and log out with a full page load.
+- Key user-specific forms by user id, and sign out with a full page load.
 
 ## Decision
 

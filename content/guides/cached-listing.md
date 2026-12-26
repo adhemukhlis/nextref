@@ -2,7 +2,7 @@
 title: Cached Listing With Tags
 description: Build a product list and detail pages that are prerendered, filter by URL, and refresh when another system changes a price
 order: 2
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 A catalog at `/products` with a category filter, a page per product, and an endpoint where another system updates prices. A change refreshes only the pages that show it.
@@ -154,7 +154,7 @@ export async function PATCH(request: Request, { params }: RouteContext<'/api/pro
 
 ## Check
 
-- `next build` marks `/products` ◐, each known product ○, and only the API route ƒ.
+- `next build` marks `/products` ◐, each known product ○, and only the Route Handler ƒ.
 - `/products?category=seating` lists only the chair.
 - After a `PATCH`, the second visit to the product and to the list shows the new price.
 - A wrong token gets 401, a bad body 400, an unknown product 404.
