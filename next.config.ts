@@ -77,6 +77,11 @@ if (process.env.VERCEL && !process.env.SITE_URL && !process.env.VERCEL_PROJECT_P
 }
 
 const nextConfig: NextConfig = {
+	// AGENTS.md is written by hand. Without these two, `next dev` adds its own instructions for agents to it.
+	agentRules: false,
+	experimental: {
+		agentUpgrade: false,
+	},
 	cacheComponents: true,
 	partialPrefetching: true,
 	compiler: {
