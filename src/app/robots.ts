@@ -23,6 +23,7 @@ const aiAgents = [
 	'MistralAI-Index',
 	'MistralAI-Training',
 	'MistralAI-User',
+	'DuckAssistBot',
 	'CCBot',
 ]
 
