@@ -51,7 +51,7 @@ Use the `maintain-loop` skill (`.claude/skills/maintain-loop/SKILL.md`) for upda
 
 ## Content rules (`content/<module>/<slug>.md`)
 
-- Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
+- Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`. When the topic is a set of files, names or options, open with `## Outline`, the complete list as a table or tree, so that the reader sees the whole before the rules. It can replace the decision section and the snippet.
 - `content/<module>/` folders match `modules` in `src/lib/site.ts`, in learning-path order. When a page moves, add its old path to `src/lib/legacy-urls.ts`.
 - List every page in at least one task in `src/lib/tasks.ts`, with at most four pages per task. Word a task as what the reader wants to do.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints. Pages in its `overBudget` list are exempt for now; do not add one without asking.

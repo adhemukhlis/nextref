@@ -328,6 +328,10 @@ main {
 	overflow-x: auto;
 }
 
+.table-wrap + .table-wrap {
+	margin-block-start: 1.25rem;
+}
+
 table {
 	inline-size: 100%;
 	font-size: 0.925rem;

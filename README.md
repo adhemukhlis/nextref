@@ -225,6 +225,7 @@ The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap s
 
    One or two sentences on what this page decides.
 
+   ## Outline      (optional: the complete list, when the topic is a set of files, names or options)
    ## Rules
    ## Do / Don't   (or ## Decision)
    ## Snippet

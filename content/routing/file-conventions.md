@@ -1,60 +1,64 @@
 ---
 title: File Conventions
-description: Use App Router special files for routing, loading, errors, and 404s
+description: Every special file and folder name in the App Router, and where it goes
 order: 1
 updated: 2026-12-27
 ---
 
-Folders are URL segments; special files supply each segment's UI. Use them before custom code.
+In `app/`, folders are URL segments and these file names have a meaning.
+
+## Outline
+
+| File in any segment | Role |
+| --- | --- |
+| `page.tsx` | UI of the URL |
+| `route.ts` | [HTTP endpoint](/endpoints/route-handlers) |
+| `layout.tsx` | UI that persists; the root one has `<html>` |
+| `template.tsx` | Layout that remounts |
+| `loading.tsx` | [Suspense fallback](/data/streaming-suspense) |
+| `error.tsx` | [Error boundary](/errors/error-handling), `'use client'` |
+| `not-found.tsx` | `notFound()` UI; at the root, also unknown URLs |
+| `default.tsx` | Fallback of a [slot](/routing/parallel-intercepting-routes) |
+| `icon`, `opengraph-image`, `sitemap` | [Metadata](/discoverable/sitemap-robots-og) |
+
+| File in one place | Role |
+| --- | --- |
+| `app/global-error.tsx` | Replaces a failed root layout |
+| `app/robots.ts`, `manifest.ts`, `favicon.ico` | Metadata |
+| `src/proxy.ts` | [Runs before routes](/endpoints/proxy) |
+| `src/instrumentation.ts`, `instrumentation-client.ts` | [Observability](/operate/observability) |
+
+| Folder | URL |
+| --- | --- |
+| `[slug]`, `[...slug]`, `[[...slug]]` | [Dynamic](/routing/dynamic-routes) |
+| `(group)`, `@slot` | Not in the URL |
+| `(.)photo` | Intercepts `photo` |
+| `_private` | Never a route |
 
 ## Rules
 
-- Only `page.tsx` or `route.ts` makes a route public; colocated files stay private.
-- Use `layout` for persistent UI; use **template** only when children must remount on navigation.
-- Add `loading.tsx` for a Suspense fallback and `error.tsx` (`'use client'`) for an error boundary.
-- Call `notFound()` for missing data, styled by `not-found.tsx`; `global-error.tsx` needs its own `<html>`/`<body>`.
-- Await `params`/`searchParams`; type props with the global `PageProps<'/route'>` and `LayoutProps<'/route'>`.
-- Group with `(group)` (no URL change); `_private` folders opt out of routing.
-
-## Decision
-
-| If you need | Use |
-| --- | --- |
-| One / many / zero-or-more params | `[slug]` / `[...slug]` / `[[...slug]]` |
-| Independent panes in one layout | `@slot` folders, each with `default.tsx` |
-| Modal with its own URL | Intercepting `(.)`, `(..)`, `(...)` folders |
+- Make a route public with `page.tsx` or `route.ts`, never both in one segment. Other files stay private.
+- Use `template` instead of `layout` only when children must remount on navigation.
+- Know the nesting: `layout` > `template` > `error` > `loading` > `not-found` > `page` or child segment.
+- Type props with the global `PageProps<'/route'>` and `LayoutProps<'/route'>`, and await `params`.
 
 ## Snippet
 
-```tsx
-// app/blog/[slug]/page.tsx
-import { notFound } from 'next/navigation'
-import { getPost, getSlugs } from '@/lib/posts'
-
-export async function generateStaticParams() {
-	return (await getSlugs()).map((slug) => ({
-		slug,
-	}))
-}
-
-export default async function Page({ params }: PageProps<'/blog/[slug]'>) {
-	const { slug } = await params
-	const post = await getPost(slug)
-	if (!post) notFound()
-	return <h1>{post.title}</h1>
-}
+```txt
+app/
+  layout.tsx           every page
+  page.tsx             /
+  (shop)/
+    layout.tsx         /cart only
+    cart/page.tsx      /cart
+  blog/[slug]/page.tsx /blog/hello
 ```
 
 ## Gotchas
 
-- `route.ts` and `page.tsx` in one segment conflict.
-- A named slot without `default.tsx` errors on hard reload.
-- `error.tsx` gets `error` and `retry`, and sits below its segment's layout.
+- `error.tsx` misses errors of the `layout` beside it; the parent's catches them.
 
 ## Sources
 
 - [Project structure](https://nextjs.org/docs/app/getting-started/project-structure)
-- [Layouts and Pages](https://nextjs.org/docs/app/getting-started/layouts-and-pages)
-- [Error Handling](https://nextjs.org/docs/app/getting-started/error-handling)
-- [template.js](https://nextjs.org/docs/app/api-reference/file-conventions/template)
-- [generateStaticParams](https://nextjs.org/docs/app/api-reference/functions/generate-static-params)
+- [File-system conventions](https://nextjs.org/docs/app/api-reference/file-conventions)

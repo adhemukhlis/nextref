@@ -27,7 +27,10 @@ const requiredKeys = [
 	'order',
 	'updated',
 ] as const
-/** Section order. `Do / Don't` and `Decision` are alternatives for the second slot. */
+/**
+ * Section order. `Do / Don't` and `Decision` are alternatives for the second slot.
+ * A page may open with `Outline`, the whole map of its topic. It can then leave out the sections in `outlineCovers`.
+ */
 const sectionOrder = [
 	[
 		'Rules',
@@ -46,6 +49,11 @@ const sectionOrder = [
 		'Sources',
 	],
 ] as const
+const outlineCovers = new Set([
+	"Do / Don't",
+	'Decision',
+	'Snippet',
+])
 const guideSectionOrder = [
 	[
 		'Applies',
@@ -306,7 +314,7 @@ function checkFile(path: string): void {
 				appliesLinks.push(link)
 			}
 		}
-		if (section === 'Rules' || section === 'Decision' || section === 'Steps') {
+		if (section === 'Outline' || section === 'Rules' || section === 'Decision' || section === 'Steps') {
 			for (const [pattern, why] of banned) {
 				if (pattern.test(line)) {
 					report(file, lineNo, `${why} in ## ${section}`)
@@ -326,7 +334,7 @@ function checkFile(path: string): void {
 	if (!leadSeen) {
 		report(file, bodyStart + 1, 'a lead paragraph must come before the first section')
 	}
-	const order: readonly (readonly string[])[] = kind === 'guide' ? guideSectionOrder : sectionOrder
+	const order = expectedOrder(kind, sections)
 	const expected = order.map((slot) => slot.join(' or ')).join(', ')
 	const matches = sections.length === order.length && sections.every((name, index) => order[index].includes(name))
 	if (!matches) {
@@ -338,6 +346,22 @@ function checkFile(path: string): void {
 	if (!sourcesLinks.some((link) => link.startsWith('https://nextjs.org/docs/'))) {
 		report(file, lines.length, '## Sources needs at least one https://nextjs.org/docs/ link')
 	}
+}
+
+function expectedOrder(kind: string, sections: readonly string[]): readonly (readonly string[])[] {
+	if (kind === 'guide') {
+		return guideSectionOrder
+	}
+	if (sections[0] !== 'Outline') {
+		return sectionOrder
+	}
+	const rest = sectionOrder.filter((slot) => slot.some((name) => !outlineCovers.has(name) || sections.includes(name)))
+	return [
+		[
+			'Outline',
+		],
+		...rest,
+	]
 }
 
 function checkSnippet(file: string, start: number, code: string): void {
