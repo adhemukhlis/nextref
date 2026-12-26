@@ -684,7 +684,7 @@
 				"useConsistentHeadingLevel": "off",
 				"useConsistentIndexedObjectStyle": "off",
 				"useConsistentJsonFileRead": "off",
-				"useConsistentLightnessNotation": "off",
+				"useConsistentLightnessNotation": "error",
 				"useConsistentObjectKeys": "off",
 				// "useConsistentTestIt": "off", // test runner: belum ada test runner di project
 				"useConsistentTupleLabels": "off",
@@ -878,7 +878,7 @@
 				"noExcessiveLinesPerFile": "off",
 				"noExportedImports": "off",
 				"noHeadElement": "off",
-				"noHexColors": "off",
+				"noHexColors": "error",
 				"noImplicitBoolean": "off",
 				"noIncrementDecrement": "off",
 				"noInferrableTypes": "off",
