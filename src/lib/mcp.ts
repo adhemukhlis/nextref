@@ -162,7 +162,8 @@ const tools: Tool[] = [
 			const wanted = `/${path
 				.trim()
 				.replace(site.url, '')
-				.replace(/^\/+|\.md$/g, '')}`
+				.replace(/[?#].*$/, '')
+				.replace(/^\/+|\/+$|\.md$/g, '')}`
 			const doc = getDocs().find((candidate) => candidate.path === wanted)
 			return doc ? toolText(doc.markdown) : toolText(`No page at "${path.slice(0, 200)}". Find the path with search_docs.`, true)
 		},
