@@ -1,5 +1,4 @@
 ---
-
 title: Production Checklist
 description: What to verify before shipping: route table, Suspense, bundles, Web Vitals, SEO, headers, error UI and instrumentation
 order: 4

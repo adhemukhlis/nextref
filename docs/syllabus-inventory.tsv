@@ -186,7 +186,7 @@ https://nextjs.org/docs/app/api-reference/functions/revalidateTag	1845	revalidat
 https://nextjs.org/docs/app/api-reference/functions/unauthorized	2840	unauthorized	errors	watch	needs experimental authInterrupts
 https://nextjs.org/docs/app/api-reference/functions/unstable_cache	1300	unstable_cache	caching	dont	previous caching model
 https://nextjs.org/docs/app/api-reference/functions/unstable_noStore	577	unstable_noStore	caching	dont	previous caching model
-https://nextjs.org/docs/app/api-reference/functions/unstable_rethrow	917	unstable_rethrow	errors	core	
+https://nextjs.org/docs/app/api-reference/functions/unstable_rethrow	917	unstable_rethrow	errors	watch	unstable
 https://nextjs.org/docs/app/api-reference/functions/updateTag	1679	updateTag	mutations	core	
 https://nextjs.org/docs/app/api-reference/functions/use-link-status	1878	useLinkStatus	navigation	core	
 https://nextjs.org/docs/app/api-reference/functions/use-offline	1498	useOffline	-	skip	niche
@@ -240,7 +240,7 @@ https://nextjs.org/docs/app/api-reference/config/next-config-js/deploymentId	114
 https://nextjs.org/docs/app/api-reference/config/next-config-js/devIndicators	737	devIndicators	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/distDir	494	distDir	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/enablePrerenderSourceMaps	743	enablePrerenderSourceMaps	-	skip	niche or tuning option
-https://nextjs.org/docs/app/api-reference/config/next-config-js/env	521	env	foundations	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/env	521	env	foundations	dont	legacy, .env files instead
 https://nextjs.org/docs/app/api-reference/config/next-config-js/expireTime	325	expireTime	operate	core	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/exportPathMap	1122	exportPathMap	operate	dont	server output is the default
 https://nextjs.org/docs/app/api-reference/config/next-config-js/exposeTestingApiInProductionBuild	1049	exposeTestingApiInProductionBuild	-	skip	niche or tuning option
@@ -278,7 +278,7 @@ https://nextjs.org/docs/app/api-reference/config/next-config-js/serverComponents
 https://nextjs.org/docs/app/api-reference/config/next-config-js/serverExternalPackages	803	serverExternalPackages	foundations	core	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/skipProxyUrlNormalize	1599	skipProxyUrlNormalize	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/skipTrailingSlashRedirect	1626	skipTrailingSlashRedirect	-	skip	niche or tuning option
-https://nextjs.org/docs/app/api-reference/config/next-config-js/staleTimes	764	staleTimes	caching	core	
+https://nextjs.org/docs/app/api-reference/config/next-config-js/staleTimes	764	staleTimes	caching	watch	experimental
 https://nextjs.org/docs/app/api-reference/config/next-config-js/staticGeneration	468	"staticGeneration*"	-	skip	niche or tuning option
 https://nextjs.org/docs/app/api-reference/config/next-config-js/supportsImmutableAssets	599	supportsImmutableAssets	operate	core	
 https://nextjs.org/docs/app/api-reference/config/next-config-js/taint	1920	taint	security	watch	experimental

@@ -11,6 +11,7 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bunx biome ci .`: lint and format check (`bun run fix` applies safe fixes)
 - `bun run check`: complete Biome rule list, content lint, snippet typecheck and snippet lint (`check:rules`, `check:content`, `check:snippets`)
 - `bun run check:links`: external links in `content/` resolve (network; weekly in CI)
+- `bun run check:overlap`: report lines in `content/` that say nearly the same on two pages
 - `bun run docs:inventory`: diff the official docs index against `docs/syllabus-inventory.tsv` (run on each Next.js release)
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
 - `bun run build`: production build. Pages, Markdown and `llms.txt` stay prerendered (○, ● or ◐ in the route table). `ƒ` is only for an endpoint whose answer depends on the request
@@ -25,6 +26,10 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - `main` accepts pull requests from `development` only; the `validate` check rejects any other source.
 - Batch work: open one pull request when a phase or release is ready, because every merge to `main` triggers a Vercel build.
 - After a merge, run `git fetch origin && git merge --ff-only origin/main` on `development`, then push. `main` requires an up-to-date source branch.
+
+## Maintenance
+
+Use the `maintain-loop` skill (`.claude/skills/maintain-loop/SKILL.md`) for updates, new stable features, deprecations, hardening, and edits for wording or redundancy.
 
 ## Hard constraints
 
@@ -46,6 +51,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 - List every page in at least one task in `src/lib/tasks.ts`, with at most four pages per task. Word a task as what the reader wants to do.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints. Pages in its `overBudget` list are exempt for now; do not add one without asking.
 - Target Next.js 16.5 App Router with Cache Components. Verify every claim against the current nextjs.org docs. Write in your own words, never copy sentences, and cite the official pages you used.
+- Use one term per concept, from `docs/glossary.md`. `check:content` rejects the words it lists to avoid.
 - Snippets must type-check and lint: `bun run check:snippets` compiles every `ts`/`tsx` fence and runs Biome on it. Import placeholders from `@/lib/...` instead of using undeclared helpers.
 - Follow the Constraints in README.md. Snippets are TypeScript and import only from `next`, `react`, Web Platform APIs, `valibot`, `date-fns` and, in testing pages, `@playwright/test` and `bun:test`. No other package, no Pages Router, no webpack or Babel config, no experimental API.
 - Use only the renderer's Markdown subset: `##`/`###` headings, paragraphs, flat `-`/`1.` lists, tables, fenced code with a language, inline code, `**bold**` and links. No HTML, images, nested lists or blockquotes.

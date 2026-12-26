@@ -2,14 +2,13 @@
 title: Dynamic Routes
 description: Read params, prerender known values with generateStaticParams, and share root params without props
 order: 2
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 Decides which URLs are built ahead and how a page reads its URL values.
 
 ## Rules
 
-- Type props with `PageProps<'/blog/[slug]'>` and await `params`.
 - Return the popular values from `generateStaticParams`; the rest render on first visit and are then saved.
 - Without `generateStaticParams`, read `params` only under `<Suspense>`.
 - Treat every param as user input: validate it, and call `notFound()` for unknown records.
@@ -27,19 +26,11 @@ Decides which URLs are built ahead and how a page reads its URL values.
 
 ```tsx
 // app/blog/[slug]/page.tsx
-import { cacheLife, cacheTag } from 'next/cache'
 import { notFound } from 'next/navigation'
-import { db } from '@/lib/db'
-
-async function getPost(slug: string) {
-	'use cache'
-	cacheLife('days')
-	cacheTag(`post-${slug}`)
-	return db.getPost(slug)
-}
+import { getPopularPosts, getPost } from '@/lib/posts' // both 'use cache'
 
 export async function generateStaticParams() {
-	const posts: { slug: string }[] = await db.getPopularPosts()
+	const posts: { slug: string }[] = await getPopularPosts()
 	return posts.map(({ slug }) => ({ slug }))
 }
 

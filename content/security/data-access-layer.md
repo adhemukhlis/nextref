@@ -1,5 +1,4 @@
 ---
-
 title: Data Access Layer
 description: Centralize data access in server-only modules that authorize every call and return minimal DTOs
 order: 1

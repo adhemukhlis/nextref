@@ -1,9 +1,8 @@
 ---
-
 title: Images, Fonts and Scripts
 description: Size images with next/image, self-host fonts with next/font, and defer third parties with next/script
 order: 3
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 Use the built-in component for every image, font and third-party script.
@@ -13,7 +12,7 @@ Use the built-in component for every image, font and third-party script.
 - Give every `next/image` `width` and `height`, or `fill` plus a `sizes` matching the rendered width.
 - Give the LCP image `loading="eager"` and `fetchPriority="high"`; use `preload` when the browser would find it late.
 - Allow remote hosts with narrow `images.remotePatterns`, including path and `search`.
-- Load fonts with **next/font**: files are fetched at build and self-hosted, so browsers never call Google.
+- Load fonts with `next/font`: files are fetched at build and self-hosted, so browsers never call Google.
 - Define each font once and prefer variable fonts, or use a system stack for zero font bytes.
 - Keep `next/script` on the default `afterInteractive`; use `lazyOnload` for chat and social widgets.
 - Reserve `beforeInteractive` for critical site-wide scripts in the root layout.

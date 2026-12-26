@@ -2,7 +2,7 @@
 title: Static Shell and PPR
 description: Prerender a static shell, stream the rest with Suspense, and decide when to turn on Partial Prefetching
 order: 4
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 With Cache Components every page uses PPR. Decide per region.
@@ -29,17 +29,10 @@ When on, all links to a route share one prefetched **App Shell**: static and cac
 
 ```tsx
 // app/products/[id]/page.tsx
-import { cacheLife } from 'next/cache'
 import { Suspense } from 'react'
-import { db } from '@/lib/db'
+import { getProduct } from '@/lib/products' // 'use cache'
 
 type Props = PageProps<'/products/[id]'>
-
-async function getProduct(id: string) {
-	'use cache'
-	cacheLife('hours')
-	return db.getProduct(id)
-}
 
 async function Product({ params }: Props) {
 	const { id } = await params

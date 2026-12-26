@@ -34,7 +34,11 @@ const supportedVersions = [
 	...legacyVersions,
 ]
 const metaPrefix = 'io.modelcontextprotocol/'
-const maxBodyLength = 65_536
+/**
+ * In bytes. The specification sets no limit, so this one is ours: a normal request is about 0.5 KB, and
+ * the longest output of a current model, about 320 KB of English, still fits.
+ */
+const maxBodySize = 1_048_576
 const maxResults = 10
 
 const errorCodes = {
@@ -327,17 +331,34 @@ function answer({ id, method, params }: RpcRequest, modern: boolean): Response {
 	return fail(errorCodes.methodNotFound, 'Method not found', modern ? 404 : 200, id)
 }
 
+/** Read the body, or return nothing when it is too large. Stops at the limit, because a chunked request does not state its length. */
+async function readBody({ body, headers }: Request): Promise<string | undefined> {
+	if (Number(headers.get('content-length')) > maxBodySize) {
+		return
+	}
+	const decoder = new TextDecoder()
+	let size = 0
+	let text = ''
+	for await (const chunk of body ?? []) {
+		size += chunk.byteLength
+		if (size > maxBodySize) {
+			return
+		}
+		text += decoder.decode(chunk, {
+			stream: true,
+		})
+	}
+	return text + decoder.decode()
+}
+
 export async function handleMcp(request: Request): Promise<Response> {
 	// The specification requires this check. Agents and editors send no Origin; another website does.
 	const origin = request.headers.get('origin')
 	if (origin && origin !== new URL(site.url).origin) {
 		return fail(errorCodes.invalidRequest, 'Origin not allowed', 403)
 	}
-	if (Number(request.headers.get('content-length')) > maxBodyLength) {
-		return fail(errorCodes.invalidRequest, 'Request too large', 413)
-	}
-	const text = await request.text()
-	if (text.length > maxBodyLength) {
+	const text = await readBody(request)
+	if (text === undefined) {
 		return fail(errorCodes.invalidRequest, 'Request too large', 413)
 	}
 	const message = parseMessage(text)

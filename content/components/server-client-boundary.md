@@ -1,9 +1,8 @@
 ---
-
 title: Server/Client Boundary
 description: Keep components on the server by default and add 'use client' only at the interactive leaves
 order: 1
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Pages and layouts are Server Components. This page decides where `'use client'` goes and what crosses it.
@@ -16,7 +15,7 @@ Pages and layouts are Server Components. This page decides where `'use client'` 
 - Pass only serializable props with the fields needed; Server Functions are the only functions allowed.
 - Add `import 'server-only'` to modules holding secrets or DB access; use `client-only` for `window` code.
 - Wrap context providers in a client file and render them as deep as possible, around `{children}` only.
-- Only `NEXT_PUBLIC_` env vars reach the browser; keep other secrets in server modules.
+- Only `NEXT_PUBLIC_` variables reach the browser; keep secrets in server modules.
 
 ## Do / Don't
 

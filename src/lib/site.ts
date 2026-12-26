@@ -5,12 +5,13 @@ export type Module = {
 	appliedHere: readonly string[]
 }
 
-// Public origin, baked in at build time. Vercel builds default to the production domain.
-const productionUrl = 'https://nextcontext.vercel.app'
-const siteUrl = (process.env.SITE_URL || (process.env.VERCEL ? productionUrl : 'http://localhost:3000')).replace(/\/+$/, '')
+// Public origin, baked in at build time. Vercel provides its production domain, without the scheme:
+// https://vercel.com/docs/environment-variables/system-environment-variables
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const siteUrl = (process.env.SITE_URL || (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:3000')).replace(/\/+$/, '')
 
 export const site = {
-	contentUpdated: '2026-12-26',
+	contentUpdated: '2026-12-27',
 	description: 'Unofficial, opinionated Next.js 16 for AI coding agents and developers: one modern way per decision, no legacy patterns, as lean Markdown and llms.txt.',
 	disclaimer: 'Unofficial. Not affiliated with Vercel or the Next.js team.',
 	name: 'nextcontext',

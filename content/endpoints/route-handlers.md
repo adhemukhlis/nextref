@@ -2,7 +2,7 @@
 title: Route Handlers
 description: Use route.ts for webhooks, feeds and external clients, validate every input, and prerender a GET that needs no request
 order: 1
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 When to add an HTTP endpoint, and how to keep it safe.
@@ -20,7 +20,7 @@ When to add an HTTP endpoint, and how to keep it safe.
 
 | Do | Don't |
 | --- | --- |
-| Call the data layer from a Server Component | `fetch('/api/...')` from your own server code |
+| Call the DAL from a Server Component | `fetch('/api/...')` from your own server code |
 | Put `'use cache'` in a helper | Put it in the handler body |
 | Link with a plain `<a>` | `<Link>` to a handler |
 

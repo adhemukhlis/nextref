@@ -71,10 +71,19 @@ for (const [from, to] of Object.entries(legacyPages)) {
 	}
 }
 
+// Without a domain, every canonical URL would point to localhost; fail the build instead.
+if (process.env.VERCEL && !process.env.SITE_URL && !process.env.VERCEL_PROJECT_PRODUCTION_URL) {
+	throw new Error('No public origin: turn on system environment variables in the Vercel project, or set SITE_URL')
+}
+
 const nextConfig: NextConfig = {
 	cacheComponents: true,
 	partialPrefetching: true,
 	compiler: {
+		// Bake the origin into routes that run per request too; the runtime environment does not have SITE_URL.
+		defineServer: {
+			'process.env.SITE_URL': site.url,
+		},
 		...(process.env.NODE_ENV === 'production'
 			? {
 					removeConsole: {
@@ -86,10 +95,6 @@ const nextConfig: NextConfig = {
 					},
 				}
 			: {}),
-	},
-	// Bake the origin into routes that run per request too; the runtime environment does not have SITE_URL.
-	env: {
-		SITE_URL: site.url,
 	},
 	output: 'standalone',
 	// Content is read at build; include it so on-demand 404 handling never misses it.

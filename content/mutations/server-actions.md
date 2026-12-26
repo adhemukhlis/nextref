@@ -1,9 +1,8 @@
 ---
-
 title: Server Actions
 description: Mutate data with Server Functions secured like public POST endpoints
 order: 1
-updated: 2026-12-21
+updated: 2026-12-27
 ---
 
 `'use server'` functions replace hand-written mutation APIs for your own UI.
@@ -34,7 +33,7 @@ import * as v from 'valibot'
 import { updateTag } from 'next/cache'
 import { redirect } from 'next/navigation'
 import { auth } from '@/lib/auth'
-import { db } from '@/lib/db'
+import { insertPost } from '@/lib/posts'
 
 const Post = v.object({
 	title: v.pipe(v.string(), v.minLength(1)),
@@ -53,7 +52,7 @@ export async function createPost(_prev: unknown, formData: FormData) {
 		return {
 			error: 'Title is required',
 		}
-	await db.createPost({
+	await insertPost({
 		...parsed.output,
 		authorId: session.user.id,
 	})

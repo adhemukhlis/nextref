@@ -1,18 +1,17 @@
 ---
-
 title: Caching With Cache Components
 description: Opt in to caching with 'use cache', set lifetimes with cacheLife, and invalidate by tag
 order: 1
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 With `cacheComponents: true`, nothing is cached until you opt in. This page decides what to cache and how to invalidate it.
 
 ## Rules
 
-- Add **'use cache'** to an async function, component, or file; cached files may export only async functions.
+- Add `'use cache'` to an async function, component, or file; cached files may export only async functions.
 - Give every cache scope a `cacheLife` profile; add `cacheTag` for on-demand invalidation.
-- In Server Actions, call `updateTag(tag)` so users see their own write at once.
+- In Server Actions, call `updateTag(tag)` so visitors see their own write at once.
 - In Route Handlers or webhooks, call `revalidateTag(tag, 'max')`; the second argument is required.
 - Read `cookies()`, `headers()` or `searchParams` outside the scope; pass values in as arguments.
 - Delete `dynamic`, `revalidate`, `fetchCache`, `dynamicParams` and `runtime` segment exports.
@@ -21,7 +20,7 @@ With `cacheComponents: true`, nothing is cached until you opt in. This page deci
 
 | If you need | Use |
 | --- | --- |
-| Same data for all users | `'use cache'` + `cacheLife` |
+| Same data for all visitors | `'use cache'` + `cacheLife` |
 | Fresh data every request | No cache, wrap in `<Suspense>` |
 | Cache that reads cookies itself | `'use cache: private'` |
 | Durable store shared by instances | `'use cache: remote'` |
