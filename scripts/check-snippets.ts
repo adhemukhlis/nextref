@@ -86,21 +86,6 @@ function extract(path: string): Snippet[] {
 const declarations = `/// <reference types="next" />
 /// <reference types="next/image-types/global" />
 
-// Test packages used by the testing page; they are not dependencies of this repository.
-declare module '@playwright/test'
-declare module 'bun:test'
-
-// The Bun APIs that snippets use; the full types would add a dependency.
-declare const Bun: {
-	password: {
-		hash(password: string, algorithm?: 'argon2id'): Promise<string>
-		verify(password: string, hash: string): Promise<boolean>
-	}
-	randomUUIDv7(): string
-	embeddedFiles: readonly Blob[]
-	Archive: new (data: Uint8Array) => { extract(dir: string): Promise<number> }
-}
-
 // Loose stand-ins for the route helper types that \`next typegen\` generates per app.
 type RouteParams = Record<string, any>
 type PageProps<_Route extends string> = {
@@ -140,6 +125,7 @@ const tsconfig = {
 		strict: true,
 		target: 'ES2022',
 		types: [
+			'bun',
 			'node',
 			'react',
 			'react-dom',

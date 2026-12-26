@@ -47,5 +47,10 @@ next-env.d.ts
 !AGENTS.md
 !BRIEF.md
 
+# Playwright, and the snapshots of its MCP server
+/test-results
+/playwright-report
+/.playwright-mcp
+
 # static snapshot
 /out

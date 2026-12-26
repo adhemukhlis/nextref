@@ -58,5 +58,12 @@ jobs:
    - name: Typecheck (TypeScript 7)
      run: bun run typecheck
 
+   - name: Unit tests
+     run: bun run test
+
    - name: Build
      run: bun run build
+
+   # Uses the Chrome of the runner image and the build of the step before.
+   - name: Browser tests (Playwright)
+     run: bun run test:e2e

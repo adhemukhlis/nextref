@@ -2,6 +2,9 @@
 .github
 .next
 node_modules
+test-results
+playwright-report
+.playwright-mcp
 out
 *.log
 .env
