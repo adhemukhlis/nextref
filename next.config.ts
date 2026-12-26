@@ -44,13 +44,6 @@ const acceptsMarkdown = [
 	},
 ]
 
-// Paths that serve HTML or Markdown depending on `Accept`. Caches must key on `Accept` for these.
-const negotiated = [
-	'/',
-	`/:module(${oneOf(Object.keys(slugsByModule))})`,
-	...Object.entries(slugsByModule).map(([module, slugs]) => `/${module}/:slug(${oneOf(slugs)})`),
-]
-
 const contentSecurityPolicy = [
 	"default-src 'self'",
 	// Next.js inlines its bootstrap scripts; a nonce would make every page dynamic.
@@ -145,21 +138,12 @@ const nextConfig: NextConfig = {
 				],
 				source: '/:path*',
 			},
-			...negotiated.map((source) => ({
-				headers: [
-					{
-						key: 'Vary',
-						value: 'Accept',
-					},
-				],
-				source,
-			})),
-			// Let agents that only read HTTP headers find the Markdown version of an HTML page.
+			// Let agents that only read HTTP headers find the Markdown version of an HTML page and the index.
 			...Object.entries(slugsByModule).map(([module, slugs]) => ({
 				headers: [
 					{
 						key: 'Link',
-						value: `</${module}/:slug.md>; rel="alternate"; type="text/markdown"`,
+						value: `</${module}/:slug.md>; rel="alternate"; type="text/markdown", </llms.txt>; rel="describedby"; type="text/plain"`,
 					},
 				],
 				missing: acceptsMarkdown,
@@ -169,7 +153,7 @@ const nextConfig: NextConfig = {
 				headers: [
 					{
 						key: 'Link',
-						value: '</llms.txt>; rel="alternate"; type="text/plain"',
+						value: '</llms.txt>; rel="alternate describedby"; type="text/plain"',
 					},
 				],
 				missing: acceptsMarkdown,
@@ -250,12 +234,12 @@ const nextConfig: NextConfig = {
 					source: `/:module(${segment})/:slug(${segment})`,
 				},
 				{
-					destination: '/:module/llms.txt',
+					destination: '/md/:module',
 					has: acceptsMarkdown,
 					source: `/:module(${oneOf(Object.keys(slugsByModule))})`,
 				},
 				{
-					destination: '/llms.txt',
+					destination: '/md',
 					has: acceptsMarkdown,
 					source: '/',
 				},

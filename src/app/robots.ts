@@ -19,6 +19,9 @@ const aiAgents = [
 	'CCBot',
 ]
 
+/** Allowed uses of the content: search results, input to AI answers and agents, and model training. https://contentsignals.org */
+const contentSignal = 'search=yes, ai-input=yes, ai-train=yes'
+
 export default function robots(): MetadataRoute.Robots {
 	return {
 		rules: [
@@ -27,6 +30,9 @@ export default function robots(): MetadataRoute.Robots {
 		].map((userAgent) => ({
 			allow: '/',
 			disallow: '/md/',
+			other: {
+				'Content-Signal': contentSignal,
+			},
 			userAgent,
 		})),
 		sitemap: absoluteUrl('/sitemap.xml'),

@@ -73,7 +73,7 @@ Before finishing a change, run lint, `bun run check`, typecheck and build. CI ru
 
 After `bun run build && PORT=3000 bun run start`, check:
 
-- `/<module>/<slug>.md` and `curl -H 'Accept: text/markdown' /<module>/<slug>` return `text/markdown`
+- `/<module>/<slug>.md` and `curl -H 'Accept: text/markdown'` on `/`, `/<module>` and `/<module>/<slug>` return `text/markdown` with `Vary: Accept`
 - `/nope`, `/<module>/nope` and `/<module>/<slug>/extra` return HTTP 404
 - `/<old-pillar>/<slug>` and its `.md` return a 308 to the module URL (`src/lib/legacy-urls.ts`)
 - HTML responses carry `Content-Security-Policy`, `Strict-Transport-Security` and `X-Content-Type-Options`; page HTML also carries `Link: <…md>; rel="alternate"`
