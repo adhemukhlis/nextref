@@ -15,7 +15,15 @@ const aiAgents = [
 	'Google-Extended',
 	'Applebot-Extended',
 	'Amazonbot',
+	'Amzn-SearchBot',
+	'Amzn-User',
 	'meta-externalagent',
+	'meta-externalfetcher',
+	'meta-webindexer',
+	'MistralAI-Index',
+	'MistralAI-Training',
+	'MistralAI-User',
+	'DuckAssistBot',
 	'CCBot',
 ]
 

@@ -2,7 +2,7 @@
 title: Keeping Pages Static
 description: Lock a route's static output with ensureStatic, and prerender known URLs while the rest fill in on demand
 order: 5
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 One `cookies()` call adds per-request work to a static page. `ensureStatic` blocks it.
@@ -10,8 +10,8 @@ One `cookies()` call adds per-request work to a static page. `ensureStatic` bloc
 ## Rules
 
 - Export `ensureStatic = 'navigation'` on pages that are the same for everyone.
-- Return the popular URLs from `generateStaticParams`; others are generated on first visit and stored.
-- Await `params` under `<Suspense>`, so unlisted URLs show the App Shell at once.
+- Return the popular URLs from `generateStaticParams`, at least one, or the build fails; others are generated on first visit and stored.
+- Await `params` under `<Suspense>`. An unlisted URL then shows the fallback at once, except under `'navigation'`: its first visit waits for the full page.
 - Cache every read with `'use cache'` and a profile longer than `seconds`.
 - Set it on a layout to cover a whole section; children may be stricter, never weaker.
 
@@ -55,7 +55,6 @@ export default function Page(props: Props) {
 
 ## Gotchas
 
-- `'navigation'` makes the first visit to an unlisted URL wait for the full page instead of showing the fallback.
 - `'shell'` and `'prefetch'` need `partialPrefetching` and add no build check.
 - Under `'navigation'`, `<Suspense>` does not excuse request data; read it in a Client Component.
 - To trace a failure, run `next build --debug-prerender`.

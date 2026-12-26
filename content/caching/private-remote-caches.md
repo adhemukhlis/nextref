@@ -1,19 +1,19 @@
 ---
 title: Private and Remote Caches
-description: When 'use cache' is not enough: a shared store for request-time data, or a per-visitor browser cache
+description: When 'use cache' is not enough: a shared store, or a per-visitor browser cache
 order: 3
 updated: 2026-12-27
 ---
 
-Start with `'use cache'`; switch only for a reason below.
+Start with `'use cache'`; switch only when needed.
 
 ## Rules
 
-- Read cookies outside the cache; pass the value in.
-- Use `'use cache: remote'` for slow or rate-limited request-time data that many share.
-- Key remote entries on values with few variants (language, currency), never a user id.
-- Use `'use cache: private'` only when data may not be stored on the server, or the cookie read cannot move out.
-- When self-hosting, configure a `remote` handler; the default is in memory.
+- Read cookies outside; pass the value in.
+- Use `'use cache: remote'` for shared request-time data whose source is rate-limited or takes over 50 ms.
+- Key remote entries on values with few variants (language, currency), never user ids.
+- Use `'use cache: private'` only when the server may not store the data, or the cookie read cannot move out.
+- When self-hosting, configure a `remote` handler that shares tag state (`refreshTags`, `updateTags`); the default is in memory.
 
 ## Decision
 
@@ -63,8 +63,7 @@ export default nextConfig
 ## Gotchas
 
 - `private` and `remote` scopes cannot nest in each other.
-- A handler must share tag state (`refreshTags`, `updateTags`), or other instances serve old data.
-- Skip `remote` if the source answers within 50 ms.
+- Entries survive deploys only if cached code reads `process.env` by name and `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` stays the same.
 
 ## Sources
 

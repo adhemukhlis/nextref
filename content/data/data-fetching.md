@@ -2,7 +2,7 @@
 title: Data Fetching
 description: Fetch in Server Components near where data is used, run requests in parallel, and stream with Suspense
 order: 1
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 Decides where and in what order data is fetched and streamed.
@@ -21,7 +21,6 @@ Decides where and in what order data is fetched and streamed.
 | Do | Don't |
 | --- | --- |
 | `await Promise.all([getA(), getB()])` | `await getA(); await getB()` when independent |
-| Read `cookies()` in a child under `<Suspense>` | Read `cookies()` at the top of a page or layout |
 | Fetch initial data on the server | SWR, TanStack Query or `useEffect` for initial data |
 
 ## Snippet
@@ -38,10 +37,14 @@ const Query = v.object({ by: v.fallback(v.string(), 'team') })
 
 export default function Page({ searchParams }: Props) {
 	return (
-		<Suspense fallback={<p>Loading...</p>}>
-			<Author searchParams={searchParams} />
-			<Posts posts={getPosts()} />
-		</Suspense>
+		<>
+			<Suspense fallback={<p>Loading…</p>}>
+				<Author searchParams={searchParams} />
+			</Suspense>
+			<Suspense fallback={<p>Loading…</p>}>
+				<Posts posts={getPosts()} />
+			</Suspense>
+		</>
 	)
 }
 

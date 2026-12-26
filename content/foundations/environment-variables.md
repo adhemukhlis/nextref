@@ -1,26 +1,26 @@
 ---
 title: Environment Variables
-description: Validate variables once with Valibot, keep them server-only, and know which are fixed at build time
+description: Validate variables once, keep them server-only, and know which are fixed at build time
 order: 5
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
-Read variables from one validated, server-only module, never from `process.env`.
+Read variables from one validated, server-only module.
 
 ## Rules
 
-- Parse `process.env` with Valibot in `lib/env.ts` and import `env` everywhere else.
-- Import that module in `register()` so a bad value shows when the server starts.
-- Prefix with `NEXT_PUBLIC_` only for values any visitor may see. They are inlined into the bundle by `next build`.
+- Validate with Valibot in `lib/env.ts` and import `env` everywhere else. Name each variable: passing all of `process.env` resets `'use cache: remote'` on deploy.
+- Import it in `register()` so a bad value shows at startup.
+- Prefix only public values with `NEXT_PUBLIC_`. `next build` inlines them.
 - For a value that changes per deployment, `await connection()` under `<Suspense>` before reading it.
-- Keep `.env*` files in the project root and out of Git, except `.env.example`: it lists every variable with a placeholder.
+- Keep `.env*` files in the root and out of Git, except `.env.example`, which lists every variable with a placeholder.
 
 ## Do / Don't
 
 | Do | Don't |
 | --- | --- |
-| Write `process.env.NEXT_PUBLIC_ID` in full | Alias `process.env` or use a dynamic key; neither is inlined |
-| Pass a runtime value to the client as a prop | Rebuild the image for each environment |
+| Write `process.env.NEXT_PUBLIC_ID` in full | Alias `process.env` or use a dynamic key: not inlined |
+| Pass a runtime value to the client as a prop | Rebuild per environment |
 | Use `.env` files | Use `env` in `next.config.ts`; it always reaches the bundle |
 
 ## Snippet
@@ -35,7 +35,10 @@ const schema = v.object({
 	SESSION_SECRET: v.pipe(v.string(), v.minLength(32)),
 })
 
-export const env = v.parse(schema, process.env)
+export const env = v.parse(schema, {
+	DATABASE_URL: process.env.DATABASE_URL,
+	SESSION_SECRET: process.env.SESSION_SECRET,
+})
 ```
 
 ```ts
@@ -54,11 +57,11 @@ export async function register(): Promise<void> {
 ## Gotchas
 
 - The scaffold ignores `.env.example`; add line two.
-- A throw in `register()` does not stop `next start`: the server answers 500, so add a health check.
-- `next build` evaluates page modules, so a page that imports `env` needs the variables at build too.
+- A throw in `register()` does not stop `next start`; it answers 500, so add a health check.
+- `next build` evaluates page modules, so pages importing `env` need the variables at build.
 - A variable read during prerendering keeps its build value until the next render.
 - First match wins: `process.env`, `.env.<NODE_ENV>.local`, `.env.local` (skipped in `test`), `.env.<NODE_ENV>`, `.env`.
-- Escape a literal `$` in a value as `\$`.
+- Escape `$` in a value as `\$`.
 
 ## Sources
 
