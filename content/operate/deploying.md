@@ -2,7 +2,7 @@
 title: Deploying
 description: Choose where to run the app, tag every release with a deployment ID, and set base paths at build time
 order: 2
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 One `next start` process runs every feature. Everything else is about speed and scale.
@@ -39,7 +39,7 @@ jobs:
     env:
       NEXT_DEPLOYMENT_ID: ${{ github.sha }}
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
       - uses: oven-sh/setup-bun@v2
       - run: bun install --frozen-lockfile
       - run: bun run build

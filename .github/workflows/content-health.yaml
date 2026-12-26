@@ -16,7 +16,9 @@ jobs:
   timeout-minutes: 10
   steps:
    - name: Checkout
-     uses: actions/checkout@v5
+     uses: actions/checkout@v7
+     with:
+      persist-credentials: false
 
    - name: Setup Bun
      uses: oven-sh/setup-bun@v2
@@ -32,7 +34,9 @@ jobs:
   timeout-minutes: 10
   steps:
    - name: Checkout
-     uses: actions/checkout@v5
+     uses: actions/checkout@v7
+     with:
+      persist-credentials: false
 
    - name: Setup Bun
      uses: oven-sh/setup-bun@v2
