@@ -9,7 +9,7 @@ Decides which metadata files to generate in code and how to keep them prerendere
 
 ## Rules
 
-- Put `robots.ts` and `favicon.ico` in the root of `app/`; `icon` and `opengraph-image` work in any segment.
+- Put `robots.ts` and `favicon.ico` in the root of `app/`; `icon`, `apple-icon`, `opengraph-image` and `twitter-image` work in any segment.
 - Return `MetadataRoute.Sitemap` from `app/sitemap.ts` and `MetadataRoute.Robots` from `app/robots.ts`.
 - Add `app/manifest.ts`, returning `MetadataRoute.Manifest`, to set the name, icons and colors of the installed app.
 - Mark a sitemap that uses `new Date()` or fetched data with `'use cache'` and `cacheLife`, or it renders per request.

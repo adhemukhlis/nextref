@@ -145,6 +145,7 @@ export const modules: readonly Module[] = [
 	{
 		appliedHere: [
 			'Content rules and snippet types are checked by scripts in CI',
+			'bun test covers search, MCP and the Markdown renderer; Playwright opens every page on desktop and mobile',
 			'AGENTS.md tells coding agents how to work on this repository',
 		],
 		slug: 'quality',

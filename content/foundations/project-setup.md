@@ -2,21 +2,22 @@
 title: Project Setup
 description: Scaffold with Bun, TypeScript strict, Biome and src/, and the baseline next.config.ts
 order: 1
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
-One command, one config file.
+One command, one config.
 
 ## Rules
 
 - Scaffold with the command below. Name each yes and no: `--yes` fills gaps from saved preferences.
-- Keep the React Compiler on; it replaces manual `useMemo`.
-- Add `poweredByHeader` and `typedRoutes` to `next.config.ts`; the scaffold omits them.
+- Keep the React Compiler; it replaces `useMemo`.
+- Complete `next.config.ts` as below; the scaffold omits options.
 - Run scripts as `bun --bun next …`; without `--bun`, `next` runs on Node.js.
-- Run Biome and `next typegen && tsc --noEmit` in CI. `next build` checks types but does not lint.
-- Use the Biome rules in [Code Style](/foundations/code-style).
+- Run Biome and `next typegen && tsc --noEmit` in CI; `next build` does not lint.
+- Lint as in [Code Style](/foundations/code-style).
+- Write `AGENTS.md` as in [Coding Agents](/quality/coding-agents).
 - Commit `bun.lock` and `.env.example`; ignore `.next`, `next-env.d.ts` and other `.env*`.
-- Set `lang` on `<html>` for screen readers.
+- Set `lang` on `<html>`.
 
 ## Do / Don't
 
@@ -38,7 +39,7 @@ bun create next-app@latest my-app --yes \
   --cache-components \
   --biome \
   --use-bun \
-  --agents-md \
+  --no-agents-md \
   --no-eslint \
   --no-tailwind \
   --no-agent-feedback
@@ -49,6 +50,7 @@ bun create next-app@latest my-app --yes \
 import type { NextConfig } from 'next'
 
 const nextConfig: NextConfig = {
+	agentRules: false,
 	cacheComponents: true,
 	partialPrefetching: true,
 	poweredByHeader: false,
@@ -61,7 +63,7 @@ export default nextConfig
 
 ## Gotchas
 
-- Next.js requires Node.js 20.9+ and lists Bun as a verified adapter.
+- Next.js requires Node.js 20.9+; Bun is a verified adapter.
 - With `typedRoutes`, cast a non-literal `href` with `as Route`.
 - `next typegen` loads `next.config.ts`, so variables it reads must exist in CI.
 

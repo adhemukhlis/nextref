@@ -1,11 +1,14 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { JsonLd } from '@/components/json-ld'
+import { Loading } from '@/components/loading'
+import { PageLink } from '@/components/page-link'
 import { getModule, getModuleDocs } from '@/lib/content'
 import { absoluteUrl, modules, site } from '@/lib/site'
 
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 export function generateStaticParams(): {
@@ -40,7 +43,7 @@ export async function generateMetadata({ params }: PageProps<'/[module]'>): Prom
 	}
 }
 
-export default async function ModulePage({ params }: PageProps<'/[module]'>): Promise<ReactNode> {
+async function ModuleIndex({ params }: Pick<PageProps<'/[module]'>, 'params'>): Promise<ReactNode> {
 	const module = getModule((await params).module)
 	if (!module) {
 		notFound()
@@ -83,7 +86,7 @@ export default async function ModulePage({ params }: PageProps<'/[module]'>): Pr
 			<ul className="doc-list">
 				{docs.map((doc) => (
 					<li key={doc.slug}>
-						<Link href={doc.path as Route}>{doc.title}</Link>
+						<PageLink path={doc.path}>{doc.title}</PageLink>
 						<span>{doc.description}</span>
 						<small>
 							~{doc.tokens} tokens · <a href={doc.markdownPath}>.md</a>
@@ -102,5 +105,14 @@ export default async function ModulePage({ params }: PageProps<'/[module]'>): Pr
 				</>
 			)}
 		</article>
+	)
+}
+
+/** `params` is read under `<Suspense>`, so that every link to this route shares one prefetched App Shell. */
+export default function ModulePage({ params }: PageProps<'/[module]'>): ReactNode {
+	return (
+		<Suspense fallback={<Loading />}>
+			<ModuleIndex params={params} />
+		</Suspense>
 	)
 }

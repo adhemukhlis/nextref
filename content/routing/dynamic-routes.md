@@ -5,7 +5,7 @@ order: 2
 updated: 2026-12-27
 ---
 
-Decides which URLs are built ahead and how a page reads its URL values.
+Decides which URLs are built ahead and how a page reads its URL values. Other folder names: [File Conventions](/routing/file-conventions).
 
 ## Rules
 

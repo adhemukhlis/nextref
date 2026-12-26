@@ -5,5 +5,7 @@ linker = "isolated"
 globalStore = false
 saveTextLockfile = true
 concurrentScripts = 4
+[test]
+root = "src"
 [run]
 noOrphans = true

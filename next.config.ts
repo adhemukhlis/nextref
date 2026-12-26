@@ -77,6 +77,11 @@ if (process.env.VERCEL && !process.env.SITE_URL && !process.env.VERCEL_PROJECT_P
 }
 
 const nextConfig: NextConfig = {
+	// AGENTS.md is written by hand. Without these two, `next dev` adds its own instructions for agents to it.
+	agentRules: false,
+	experimental: {
+		agentUpgrade: false,
+	},
 	cacheComponents: true,
 	partialPrefetching: true,
 	compiler: {
@@ -138,7 +143,7 @@ const nextConfig: NextConfig = {
 					},
 					{
 						key: 'Permissions-Policy',
-						value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+						value: 'camera=(), microphone=(), geolocation=()',
 					},
 					{
 						key: 'Cross-Origin-Opener-Policy',
@@ -234,6 +239,11 @@ const nextConfig: NextConfig = {
 				})),
 			],
 			beforeFiles: [
+				// ARD clients look for the AI Catalog under this name too: https://agenticresourcediscovery.org/spec/
+				{
+					destination: '/.well-known/ai-catalog.json',
+					source: '/.well-known/ard.json',
+				},
 				{
 					destination: '/md/:module/:slug',
 					source: `/:module(${segment})/:slug(${segment})\\.md`,

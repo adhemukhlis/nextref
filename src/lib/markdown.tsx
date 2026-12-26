@@ -1,6 +1,5 @@
-import Link from 'next/link'
+import { PageLink } from '@/components/page-link'
 
-import type { Route } from 'next'
 import type { ReactNode } from 'react'
 
 /**
@@ -152,11 +151,11 @@ export function renderInline(text: string): ReactNode[] {
 						{renderInline(label)}
 					</a>
 				) : (
-					<Link
-						href={href as Route}
-						key={index}>
+					<PageLink
+						key={index}
+						path={href}>
 						{renderInline(label)}
-					</Link>
+					</PageLink>
 				),
 			)
 		}

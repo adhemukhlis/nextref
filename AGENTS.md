@@ -15,10 +15,14 @@ Use Bun only. Do not use npm, pnpm or yarn, and do not add a second lockfile.
 - `bun run docs:inventory`: diff the official docs index against `docs/syllabus-inventory.tsv` (run on each Next.js release)
 - `bun run typecheck`: `next typegen` + `tsc --noEmit` (TypeScript 7)
 - `bun run build`: production build. Pages, Markdown and `llms.txt` stay prerendered (○, ● or ◐ in the route table). `ƒ` is only for an endpoint whose answer depends on the request
+- `bun run test`: unit tests, next to the code in `src/` (`*.test.ts`)
+- `bun run test:e2e`: Playwright in `e2e/`, against a production build on port 3000, so stop the dev server first. `bun run test:e2e:ui` opens the UI
 - `bun run export`: static snapshot to `out/`, after a build
 - `bun scripts/eval.ts`: agent evaluation; see README.md. It spends the maintainer's usage, so ask before running `run` or `all`
 
-Before finishing a change, run lint, `bun run check`, typecheck and build. CI runs the same four.
+Before finishing a change, run lint, `bun run check`, typecheck, `bun run test` and `bun run test:e2e`, which also builds. CI runs the same ones.
+
+`.mcp.json` has the Chrome DevTools, Next.js DevTools and Playwright MCP servers. Next.js DevTools needs `bun run dev`. Run them with `bunx`, on exact versions.
 
 ## Git workflow
 
@@ -39,6 +43,7 @@ Use the `maintain-loop` skill (`.claude/skills/maintain-loop/SKILL.md`) for upda
 - Cache Components is on. Do not use `export const dynamic`, `revalidate`, `fetchCache`, `dynamicParams` or `runtime`; the build rejects them. Static is the default, not a goal: the content is the same for everyone. Read the request only where the answer depends on it: the Route Handlers `/.well-known/search` and `/mcp`, and the results on `/search`, which read `searchParams` inside `<Suspense>`. Ask before adding another. Pages do not read `cookies()` or `headers()`.
 - `src/lib/mcp.ts` implements the MCP protocol by hand, without the SDK. Check a change against the specification, for revision 2026-07-28 and for the older ones that start with `initialize`. The WebMCP tool is the search form (`src/components/search-form.tsx`), with attributes only.
 - Content is read synchronously, once, in `src/lib/content.ts`. Keep it synchronous so prerendering stays static.
+- Link to a module or a content page with `PageLink` (`src/components/page-link.tsx`), not `next/link`: it prefetches the content, so the loading line does not show.
 - Plain CSS in `src/styles/global.css`. Write colors in OKLCH, with the lightness in percent. Use hex only in `next/og`, which rejects `oklch()`, and in `manifest.ts`. Keep light/dark mode (`prefers-color-scheme`), print styles, and two fonts only, loaded with `next/font/google` in `src/app/layout.tsx`: DM Mono for text, weights 400 and 500 (it has no bold), and Cascadia Code for code blocks and inline code. `next/og` cannot read WOFF2, so Open Graph images and the icon use the TTF files in `src/fonts/`.
 - Biome enforces code style. When a new convention is agreed, find the Biome rule for it (nursery included) or write a small GritQL plugin in `biome/`, and check that a wrong sample fails.
 - Keep the Biome configs explicit: no presets or domains, and one line per rule in `biome.jsonc`. After a Biome update, `bun run check:rules` lists the rules to add; decide each one.
@@ -46,7 +51,7 @@ Use the `maintain-loop` skill (`.claude/skills/maintain-loop/SKILL.md`) for upda
 
 ## Content rules (`content/<module>/<slug>.md`)
 
-- Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`.
+- Format: frontmatter (`title`, `description`, `order`, `updated` as `YYYY-MM-DD`), a lead, then `## Rules`, `## Do / Don't` or `## Decision`, `## Snippet`, `## Gotchas` and `## Sources`. When the topic is a set of files, names or options, open with `## Outline`, the complete list as a table or tree, so that the reader sees the whole before the rules. It can replace the decision section and the snippet.
 - `content/<module>/` folders match `modules` in `src/lib/site.ts`, in learning-path order. When a page moves, add its old path to `src/lib/legacy-urls.ts`.
 - List every page in at least one task in `src/lib/tasks.ts`, with at most four pages per task. Word a task as what the reader wants to do.
 - Budget: the whole file is at most about 2,300 characters, so the served Markdown stays under 600 tokens. `bun run check:content` enforces it, along with the format, the Markdown subset, sources and the snippet constraints. Pages in its `overBudget` list are exempt for now; do not add one without asking.
@@ -78,7 +83,7 @@ Use the `maintain-loop` skill (`.claude/skills/maintain-loop/SKILL.md`) for upda
 
 ## Verifying behaviour
 
-After `bun run build && PORT=3000 bun run start`, check:
+`bun run test:e2e` covers most of this list; add a test when you add a behaviour. The full list, for a deployed site or a check by hand after `bun run build && PORT=3000 bun run start`:
 
 - `/<module>/<slug>.md` and `curl -H 'Accept: text/markdown'` on `/`, `/<module>` and `/<module>/<slug>` return `text/markdown` with `Vary: Accept`
 - `/.well-known/search?q=cache` returns `text/markdown` that starts with `# Search results`, and 400 without `q`; `/search?q=cache` lists results
