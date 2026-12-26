@@ -1,8 +1,8 @@
 # Improvement review
 
-For the `improve` area. Every finding is a suggestion that the maintainer decides. Report at most ten, the most useful first, and drop a finding that you cannot support with a file and line.
+For the `improve` area. Every finding is a suggestion that the maintainer decides. Report at most ten, the most useful first, and drop a finding that you cannot support with a file and line or an [experiment](experiments.md).
 
-Give each one: what is wrong now, the change, what it improves, and its cost.
+Give each one: what is wrong now, the change, what it improves with the measured result, and its cost.
 
 ## What to look for
 

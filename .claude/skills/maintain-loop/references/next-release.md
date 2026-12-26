@@ -38,7 +38,7 @@ Otherwise it is **Watch**. Also check the rows already marked `watch`: list thos
 2. Ask what decision it changes. No decision means no text, because this site is not a mirror of the docs.
 3. Prefer a line on the page that owns the topic to a new page. A new page is an **Ask**.
 4. If it replaces the recommended way, change the rule, the snippet and every page that uses the old way in the same commit.
-5. Verify it in code: `check:snippets` compiles snippets, but only a scratch app shows behaviour.
+5. Verify it in code: `check:snippets` compiles snippets, but only a scratch app shows behaviour. See [experiments.md](experiments.md).
 
 After a new minor version, update `site.nextVersion` in `src/lib/site.ts`, the version in `AGENTS.md`, and the version and counts in `docs/syllabus.md`.
 

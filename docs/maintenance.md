@@ -9,6 +9,7 @@ Log of `maintain-loop` passes, newest first.
 - Updates, features, deprecated: nothing to do
 - Improve: `ensureStatic = 'navigation'` waits on an unlisted URL and needs one static param; `lib/env.ts` reads each variable by name; `backend-for-frontend` reads its token through `env`; one `<Suspense>` per independent region; `use(browser())` as a place to read `window`; `DuckAssistBot` in `robots.ts`
 - Tested in a scratch app (clean Turbopack builds, 16.5.3): a `'use cache: remote'` key contains the build ID when an imported module passes all of `process.env`. Read by name, the key still changes with each clean build unless `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` is fixed. The docs do not mention the second condition
+- Not reproduced in a scratch app (16.5.3, `partialPrefetching`, five clicks each at 50, 150 and 400 ms latency): `params` under `<Suspense>` without `prefetch={true}` delays the content by about 300 ms. This site showed it, but in the scratch app the default link had loaded the prerendered page before the click, and both variants took 9 to 16 ms. A clean build, `params` outside `'use cache'` and a 57 KB page made no difference. Do not add it to `content/`
 - Redundancy: a repeated `cookies()` rule removed; 20 overlap pairs left
 - Left as is: guides that read `process.env` directly, because each must run on its own and some are at their budget
 - Open: the training preference signal in `robots.txt` that Google plans for early 2027; AI Catalog 1.0 (not released); `/evals` results predate these content changes
