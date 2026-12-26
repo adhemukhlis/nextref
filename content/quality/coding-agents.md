@@ -1,20 +1,20 @@
 ---
 title: Coding Agents
-description: Give agents version-matched docs, a view of the running app, and commands that prove a change works
+description: Give agents one set of rules, a view of the running app, and commands that check their work
 order: 3
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
-Agents write old Next.js from memory. Give them current rules and a way to check their work.
+Agents write old Next.js from memory. Give them current rules and checks.
 
 ## Rules
 
-- Keep the block that `next dev` writes to `AGENTS.md`, and commit it; it points to the docs in `node_modules/next/dist/docs/`.
-- Add your own rules outside its markers: commands, constraints and nextcontext. If a tool reads only `CLAUDE.md`, put `@AGENTS.md` there.
+- Write `AGENTS.md` yourself: commands, constraints and nextcontext. If a tool reads only `CLAUDE.md`, put `@AGENTS.md` there.
+- Set `agentRules: false` in `next.config.ts`, or `next dev` adds a block that sends agents to the full docs.
 - Prefer `AGENTS.md` to a skill; it scored better in Next.js evals.
-- Install the Next.js MCP server, so agents read errors and routes from the running app.
-- Reuse the running dev server; its URL is in `.next/dev/lock`.
-- Require lint, typecheck, build and tests before an agent says it is done.
+- Install the Next.js MCP server, so agents see errors and routes.
+- Reuse the dev server: its URL is in `.next/dev/lock`.
+- Agents finish only when lint, typecheck, build and tests pass.
 
 ## Decision
 
@@ -22,10 +22,10 @@ Agents write old Next.js from memory. Give them current rules and a way to check
 | --- | --- |
 | Which way to choose | nextcontext, one `.md` page per decision |
 | The same, offline | The nextcontext skill |
-| Every option of an API | The bundled docs; search `llms.txt` there |
+| An API option nextcontext does not cover | `llms.txt` in `node_modules/next/dist/docs/` |
 | Current errors and logs | MCP `get_errors`, `get_logs` |
-| Whether the code compiles | MCP `get_compilation_issues`, faster than a build |
-| What the page looks like | A browser tool or Playwright |
+| Whether the code compiles | MCP `get_compilation_issues` |
+| What the page looks like | Playwright |
 
 ## Snippet
 
@@ -54,12 +54,14 @@ bunx skills add https://nextcontext.vercel.app
 
 ## Gotchas
 
-- The snippets are `.mcp.json`, lines for `AGENTS.md`, and the optional skill, which is a copy: add it again to update.
-- `get_errors` and `get_page_metadata` need the page open in a browser.
-- `/_next/mcp` exists only in `next dev`; never expose that server publicly.
+- `next dev` also adds an upgrade block; `experimental: { agentUpgrade: false }` removes it.
+- Save the first snippet as `.mcp.json`. To update the skill, add it again.
+- `get_errors` and `get_page_metadata` need an open browser page.
+- `/_next/mcp` exists only in `next dev`; never expose it.
 
 ## Sources
 
+- [agentRules](https://nextjs.org/docs/app/api-reference/config/next-config-js/agentRules)
 - [AI coding agents](https://nextjs.org/docs/app/guides/ai-agents)
 - [Next.js MCP server](https://nextjs.org/docs/app/guides/mcp)
 - [Agent Skills](https://agentskills.io/specification)
