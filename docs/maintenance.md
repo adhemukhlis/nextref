@@ -2,6 +2,17 @@
 
 Log of `maintain-loop` passes, newest first.
 
+## 2026-12-27, second pass
+
+- Next.js 16.5.3, Biome 2.6.12, Bun 1.5.0, MCP 2026-07-28
+- Reviewed: caching/keeping-pages-static, caching/private-remote-caches, caching/static-shell-ppr, components/interactivity, components/server-client-boundary, data/data-fetching, data/request-apis, data/streaming-suspense, discoverable/sitemap-robots-og, endpoints/backend-for-frontend
+- Updates, features, deprecated: nothing to do
+- Improve: `ensureStatic = 'navigation'` waits on an unlisted URL and needs one static param; `lib/env.ts` reads each variable by name; `backend-for-frontend` reads its token through `env`; one `<Suspense>` per independent region; `use(browser())` as a place to read `window`; `DuckAssistBot` in `robots.ts`
+- Tested in a scratch app (clean Turbopack builds, 16.5.3): a `'use cache: remote'` key contains the build ID when an imported module passes all of `process.env`. Read by name, the key still changes with each clean build unless `NEXT_SERVER_ACTIONS_ENCRYPTION_KEY` is fixed. The docs do not mention the second condition
+- Redundancy: a repeated `cookies()` rule removed; 20 overlap pairs left
+- Left as is: guides that read `process.env` directly, because each must run on its own and some are at their budget
+- Open: the training preference signal in `robots.txt` that Google plans for early 2027; AI Catalog 1.0 (not released); `/evals` results predate these content changes
+
 ## 2026-12-27
 
 - Next.js 16.5.3, Biome 2.6.12, Bun 1.5.0, MCP 2026-07-28
