@@ -97,6 +97,14 @@ export default function RootLayout({ children }: { children: ReactNode }): React
 						href="/">
 						{site.name}
 					</Link>
+					<a
+						className="repo"
+						href={site.repository}>
+						<svg viewBox="0 0 16 16">
+							<title>GitHub repository</title>
+							<path d="M8 0a8 8 0 0 0-2.5 15.6q.5.1.5-.4v-1.5c-2 .4-2.5-.5-2.7-.9q-.3-.9-.8-1.2c-.3-.1-.7-.5 0-.5q.7 0 1.2.8c.7 1.2 1.9.9 2.4.7q0-.7.5-1.1c-1.8-.2-3.7-.9-3.7-3.9q0-1.3.8-2.2-.3-.9.1-2.1.7-.2 2.2.8a7.5 7.5 0 0 1 4 0q1.5-1 2.2-.8.4 1.2.1 2.1.8.9.8 2.2c0 3-1.9 3.7-3.7 3.9q.6.5.6 1.5v2.2q0 .5.5.4A8 8 0 0 0 8 0" />
+						</svg>
+					</a>
 					<nav aria-label="Modules">
 						{modules.map((module) => (
 							<Link
