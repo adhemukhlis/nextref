@@ -123,10 +123,10 @@ A weekly workflow also runs `bun run check:links` (source links resolve) and `bu
 
 ## Configuration
 
-| Variable   | When       | Purpose                                                                                                                                                                                                                                     |
-| ---------- | ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `SITE_URL` | build time | Public origin, such as `https://nextcontext.example.com`. It goes into canonical URLs, Open Graph, JSON-LD, the sitemap and `llms.txt`. Defaults to `https://nextcontext.vercel.app` on Vercel builds and `http://localhost:3000` elsewhere |
-| `PORT`     | runtime    | Port for `bun run start` and the Docker image (default `3000`)                                                                                                                                                                              |
+| Variable   | When       | Purpose                                                                                                                                                                                                        |
+| ---------- | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `SITE_URL` | build time | Public origin, such as `https://nextcontext.example.com`. It goes into canonical URLs, Open Graph, JSON-LD, the sitemap and `llms.txt`. Not needed on Vercel; elsewhere it defaults to `http://localhost:3000` |
+| `PORT`     | runtime    | Port for `bun run start` and the Docker image (default `3000`)                                                                                                                                                 |
 
 Pages are prerendered, so changing `SITE_URL` requires a rebuild.
 
@@ -134,7 +134,7 @@ Pages are prerendered, so changing `SITE_URL` requires a rebuild.
 
 ### Vercel
 
-Production runs at [nextcontext.vercel.app](https://nextcontext.vercel.app) and is deployed from `main` only; `vercel.json` turns off builds for every other branch. Vercel builds use that domain as `SITE_URL` unless the project sets `SITE_URL` itself, so set it there if the domain changes. Headers, rewrites and 404s all work on Vercel with `output: 'standalone'`.
+Production runs at [nextcontext.vercel.app](https://nextcontext.vercel.app) and is deployed from `main` only; `vercel.json` turns off builds for every other branch. The build reads the domain from `VERCEL_PROJECT_PRODUCTION_URL`, which Vercel sets, and fails if it is missing. Set `SITE_URL` in the project only to choose between several domains. Headers, rewrites and 404s all work on Vercel with `output: 'standalone'`.
 
 ### Docker (Coolify or any container host)
 

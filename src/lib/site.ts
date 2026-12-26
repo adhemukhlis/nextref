@@ -5,9 +5,10 @@ export type Module = {
 	appliedHere: readonly string[]
 }
 
-// Public origin, baked in at build time. Vercel builds default to the production domain.
-const productionUrl = 'https://nextcontext.vercel.app'
-const siteUrl = (process.env.SITE_URL || (process.env.VERCEL ? productionUrl : 'http://localhost:3000')).replace(/\/+$/, '')
+// Public origin, baked in at build time. Vercel provides its production domain, without the scheme:
+// https://vercel.com/docs/environment-variables/system-environment-variables
+const vercelDomain = process.env.VERCEL_PROJECT_PRODUCTION_URL
+const siteUrl = (process.env.SITE_URL || (vercelDomain ? `https://${vercelDomain}` : 'http://localhost:3000')).replace(/\/+$/, '')
 
 export const site = {
 	contentUpdated: '2026-12-27',
