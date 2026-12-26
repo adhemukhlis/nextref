@@ -15,6 +15,7 @@ export const site = {
 	disclaimer: 'Unofficial. Not affiliated with Vercel or the Next.js team.',
 	name: 'nextcontext',
 	nextVersion: '16.5',
+	repository: 'https://github.com/adhemukhlis/nextcontext',
 	tagline: 'One modern way to build with Next.js 16',
 	url: siteUrl,
 } as const

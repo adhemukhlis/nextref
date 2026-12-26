@@ -259,8 +259,7 @@ export default function EvalsPage(): ReactNode {
 
 			<h2 id="run-it">Run it yourself</h2>
 			<p>
-				The tasks, checks and results are in <a href="https://github.com/adhemukhlis/nextcontext/tree/main/evals">evals/</a>. The runner needs the <code>claude</code> CLI and uses your
-				own account.
+				The tasks, checks and results are in <a href={`${site.repository}/tree/main/evals`}>evals/</a>. The runner needs the <code>claude</code> CLI and uses your own account.
 			</p>
 			<pre>
 				<code>{'bun scripts/eval.ts all tasks 3\nbun scripts/eval.ts all open 3\nEVAL_ROUND=round-2 bun scripts/eval.ts run events with 1'}</code>

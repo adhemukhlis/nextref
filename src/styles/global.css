@@ -193,6 +193,19 @@ main {
 	font-weight: 500;
 }
 
+/* 24px in total, the minimum target size. */
+.repo {
+	align-self: center;
+	padding: 2px;
+	color: var(--fg);
+}
+
+.repo svg {
+	display: block;
+	inline-size: 20px;
+	fill: currentcolor;
+}
+
 main {
 	padding-block: 1.5rem 3rem;
 }
@@ -318,6 +331,7 @@ th {
 	}
 
 	.site-header nav,
+	.repo,
 	.skip,
 	.pager {
 		display: none;
