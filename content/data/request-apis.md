@@ -2,7 +2,7 @@
 title: Request APIs
 description: How cookies, headers, searchParams, params, io, connection and draftMode affect the static shell and caches
 order: 3
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 Request reads leave the static shell. Read late, in the smallest component.
@@ -10,11 +10,10 @@ Request reads leave the static shell. Read late, in the smallest component.
 ## Rules
 
 - Await request APIs in a child under `<Suspense>`, never at the top of a page or layout.
-- Pass plain values into cached functions.
-- Treat cookies, headers and `searchParams` as untrusted input; validate them.
+- Validate cookies, headers and `searchParams`.
 - Set or delete cookies only in Server Functions and Route Handlers.
 - Call `await io()` before `Date.now()`, `Math.random()` or a synchronous database driver.
-- Prefer `io()` to `connection()`; it also works in cached code.
+- Prefer `io()` to `connection()`; it also works in cached code. For an environment variable set per deployment, use `connection()`, which throws there.
 
 ## Decision
 
@@ -49,7 +48,7 @@ async function Offer() {
 
 export default function Page() {
 	return (
-		<Suspense fallback={<p>Loading offer…</p>}>
+		<Suspense fallback={<p>Loading…</p>}>
 			<Offer />
 		</Suspense>
 	)

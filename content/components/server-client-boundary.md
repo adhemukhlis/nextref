@@ -1,5 +1,4 @@
 ---
-
 title: Server/Client Boundary
 description: Keep components on the server by default and add 'use client' only at the interactive leaves
 order: 1

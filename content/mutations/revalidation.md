@@ -2,14 +2,14 @@
 title: Revalidation After Writes
 description: Choose updateTag, revalidateTag, revalidatePath or refresh after a mutation
 order: 3
-updated: 2026-12-22
+updated: 2026-12-27
 ---
 
 After a write, invalidate the data by tag, not by path.
 
 ## Rules
 
-- In a Server Action, call `updateTag` so users see their own change.
+- In a Server Action, call `updateTag` so visitors see their own change.
 - In Route Handlers, such as webhooks, call `revalidateTag(tag, 'max')`; use `{ expire: 0 }` if old data must vanish now.
 - If the changed data is not cached, call `refresh()`.
 - Use `revalidatePath` only if tags are unknown.

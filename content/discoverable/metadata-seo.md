@@ -1,5 +1,4 @@
 ---
-
 title: Metadata and SEO
 description: Static metadata vs generateMetadata, title templates, metadataBase, canonicals, JSON-LD under Cache Components
 order: 1

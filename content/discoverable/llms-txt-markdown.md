@@ -1,9 +1,8 @@
 ---
-
 title: llms.txt and Markdown Endpoints
 description: Serve agents an llms.txt index, llms-full.txt, and per-page Markdown via .md URLs or the Accept header
 order: 3
-updated: 2026-12-20
+updated: 2026-12-27
 ---
 
 Decides how a Next.js site exposes clean Markdown to AI agents next to its HTML.
@@ -14,8 +13,8 @@ Decides how a Next.js site exposes clean Markdown to AI agents next to its HTML.
 - Offer `/llms-full.txt` with every page concatenated for single-fetch agents.
 - Expose each page as Markdown at its `.md` URL and when the request sends `Accept: text/markdown`.
 - Route both through `beforeFiles` rewrites to one internal Markdown **Route Handler**.
-- Return `Content-Type: text/markdown; charset=utf-8`.
-- Keep handlers prerenderable: no request reads, data in a `'use cache'` helper, slugs from `generateStaticParams`.
+- Return `Content-Type: text/markdown; charset=utf-8` and `Vary: Accept` from the handler; on Vercel, `Vary` from `headers()` is lost.
+- Keep handlers prerenderable: no request reads, data in a `'use cache'` helper outside the handler body, slugs from `generateStaticParams`.
 
 ## Decision
 
@@ -60,10 +59,8 @@ export default config
 
 ## Gotchas
 
-- Shared caches must key on `Accept`, or HTML and Markdown responses get swapped; check your CDN's Vary handling.
+- Next.js drops `Accept` from `Vary` on HTML. In a CDN cache key, separate requests that accept Markdown from the rest; do not use the raw `Accept` value.
 - `beforeFiles` keeps checking later entries after a match, so keep sources from overlapping the rewritten path.
-- `'use cache'` cannot sit in a Route Handler body; move it into a helper.
-- Reading `request.headers` or `req.url` in the handler stops prerendering.
 
 ## Sources
 

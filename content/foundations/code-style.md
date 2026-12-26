@@ -2,7 +2,7 @@
 title: Code Style
 description: How every file is formatted and writes functions, types, names, imports, IDs, dates and colors, and the Biome setup that enforces it
 order: 3
-updated: 2026-12-26
+updated: 2026-12-27
 ---
 
 Where several spellings work, use this one, and let Biome enforce it.
@@ -11,7 +11,6 @@ Where several spellings work, use this one, and let Biome enforce it.
 
 - Declare functions with `function`, so they stand out from variables.
 - Use an arrow only where needed: a callback, a variable with a function type, or a lexical `this`.
-- Name files and folders in lower-kebab-case.
 - Format with tabs, single quotes and no semicolons.
 - Order imports: Node.js and packages, then `@/` and relative paths, then types, with a blank line between groups.
 - Write colors as `oklch(lightness chroma hue)`, with the lightness in percent. Use hex only where OKLCH fails, such as in `next/og`.

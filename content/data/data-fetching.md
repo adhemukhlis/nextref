@@ -1,5 +1,4 @@
 ---
-
 title: Data Fetching
 description: Fetch in Server Components near where data is used, run requests in parallel, and stream with Suspense
 order: 1

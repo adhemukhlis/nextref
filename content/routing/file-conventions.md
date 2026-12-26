@@ -1,9 +1,8 @@
 ---
-
 title: File Conventions
 description: Use App Router special files for routing, loading, errors, and 404s
 order: 1
-updated: 2026-12-21
+updated: 2026-12-27
 ---
 
 Folders are URL segments; special files supply each segment's UI. Use them before custom code.
@@ -16,7 +15,6 @@ Folders are URL segments; special files supply each segment's UI. Use them befor
 - Call `notFound()` for missing data, styled by `not-found.tsx`; `global-error.tsx` needs its own `<html>`/`<body>`.
 - Await `params`/`searchParams`; type props with the global `PageProps<'/route'>` and `LayoutProps<'/route'>`.
 - Group with `(group)` (no URL change); `_private` folders opt out of routing.
-- With Cache Components, **generateStaticParams** must return at least one entry.
 
 ## Decision
 
