@@ -5,7 +5,7 @@ order: 1
 updated: 2026-12-27
 ---
 
-Pages and layouts are Server Components. This page decides where `'use client'` goes and what crosses it.
+Pages and layouts are Server Components. Decide where `'use client'` goes and what crosses it.
 
 ## Rules
 
@@ -47,10 +47,10 @@ export function Modal({ children }: { children: ReactNode }) {
 
 ## Gotchas
 
-- Client Components also render on the server, so touch `window` only in effects or handlers.
-- Passing a plain function like `onClick` from server to client throws.
+- Client Components also render on the server: touch `window` only in effects, handlers, or after `use(browser())` in `<Suspense>`.
+- Passing a plain function from server to client throws.
 - Static members like `Menu.Item` are `undefined` across the boundary; export pieces by name.
-- Every prop is serialized into the page's RSC payload; treat it as public.
+- Every prop is serialized into the RSC payload; treat it as public.
 
 ## Sources
 
