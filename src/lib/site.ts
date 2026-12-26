@@ -71,7 +71,7 @@ export const modules: readonly Module[] = [
 	},
 	{
 		appliedHere: [
-			'Cache Components on, every route prerendered',
+			'Cache Components on, every page prerendered; only the search results wait for the request',
 			'Partial Prefetching on: links to the same route share one App Shell',
 		],
 		slug: 'caching',
@@ -105,6 +105,7 @@ export const modules: readonly Module[] = [
 	{
 		appliedHere: [
 			'Markdown, llms.txt and index.json served by prerendered Route Handlers',
+			'Search and MCP are the only Route Handlers that run per request',
 			'Markdown negotiation and redirects in next.config.ts; no proxy.ts',
 		],
 		slug: 'endpoints',
@@ -116,6 +117,7 @@ export const modules: readonly Module[] = [
 			'Canonical URL, Open Graph and JSON-LD on every page',
 			'sitemap.xml, robots.txt and an Open Graph image per page',
 			'llms.txt indexes, a .md URL per page and Accept: text/markdown negotiation',
+			'Search at /.well-known/search, an MCP server and a WebMCP search form',
 		],
 		slug: 'discoverable',
 		summary: 'Metadata and SEO; sitemap, robots and OG images; llms.txt and Markdown endpoints.',

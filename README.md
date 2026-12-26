@@ -83,8 +83,17 @@ Live: https://nextcontext.vercel.app (agents: https://nextcontext.vercel.app/llm
 | `/<module>/<slug>` with `Accept: text/markdown` | Same Markdown as the `.md` URL. `/` and `/<module>` return their `llms.txt` | `text/markdown`    |
 | `/index.json`                                   | Machine-readable catalog: URLs, tasks, revisions and token estimates        | `application/json` |
 | `/.well-known/agent-skills/index.json`          | Skill discovery index; the skill is a `.tar.gz` with every page             | `application/json` |
+| `/.well-known/search?q=<query>`                 | Best matching pages for keywords or a question                              | `text/markdown`    |
+| `/mcp`                                          | MCP server over Streamable HTTP, read-only: `search_docs` and `read_page`   | `application/json` |
+| `/.well-known/ai-catalog.json`                  | AI Catalog (ARD): the MCP Server Card at `/mcp/server-card`, skill, OpenAPI | `application/json` |
+| `/.well-known/api-catalog`                      | API catalog (RFC 9727) of the search API and the MCP server                 | `application/json` |
+| `/openapi.json`                                 | OpenAPI description of the search and page URLs                             | `application/json` |
 
 To point a team's agents at it, add this line to their `AGENTS.md` or `CLAUDE.md`: `Before writing Next.js code, read https://<your-domain>/llms.txt, find the task under "By task" and fetch the .md pages it lists.`
+
+To connect the MCP server to Claude Code: `claude mcp add --transport http nextcontext https://nextcontext.vercel.app/mcp`.
+
+The search form in the header is also a [WebMCP](https://developer.chrome.com/docs/ai/webmcp) tool, for agents in the browser. It uses only form attributes. WebMCP is in an origin trial in Chrome, and this site is not registered for it, so the tool works only with `chrome://flags/#enable-webmcp-testing` on.
 
 To install the same pages as a skill, for agents without network access: `bunx skills add https://nextcontext.vercel.app`. An installed skill is a copy; add it again to update. Prefer the `AGENTS.md` line where the network allows it.
 
@@ -97,7 +106,7 @@ Requires [Bun](https://bun.sh) 1.5+. The build downloads DM Mono and Cascadia Co
 ```bash
 bun install
 bun run dev          # http://localhost:3000
-bun run build        # production build: every route prerendered
+bun run build        # production build: every page prerendered
 bun run start        # serve the production build
 ```
 
@@ -160,6 +169,7 @@ A snapshot loses everything that needs a server:
 - security headers (configure them on the host instead)
 - redirects from the old pillar URLs
 - `Accept: text/markdown` negotiation (the `.md` URLs still work)
+- search and the MCP server, which run per request
 - 404 status codes (`404.html` is included for hosts that use it)
 
 ### CDN in front
@@ -175,6 +185,9 @@ src/lib/legacy-urls.ts         old pillar URLs and their new paths
 src/lib/tasks.ts               tasks and the pages to read for each
 src/lib/skill.ts               the agent skill, packed from content/ at build
 src/lib/content.ts             loader, token estimates, llms.txt builders
+src/lib/search.ts              search index and ranking (BM25), in memory
+src/lib/mcp.ts                 MCP server and its Server Card
+src/lib/catalogs.ts            AI Catalog, API catalog and OpenAPI description
 src/lib/markdown.tsx           ~160-line renderer for the trusted Markdown subset
 src/app/                       pages, Route Handlers, metadata routes
 next.config.ts                 redirects, rewrites, 404 routing, security headers
@@ -187,7 +200,8 @@ How a request is served:
 2. `beforeFiles` rewrites send `*.md` URLs and `Accept: text/markdown` requests to the internal Route Handlers under `/md`.
 3. Pages, `llms.txt` routes, the sitemap and public files come from the prerendered build.
 4. `afterFiles` rewrites send any unknown module or slug to `/_not-found`, so missing pages return a real 404 instead of a streamed 200. Cache Components does not support `dynamicParams = false`, so this is done in config.
-5. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others) and a `Link` header on HTML pages, to their Markdown version and to `llms.txt`, come from `headers()` in `next.config.ts`. There is no `proxy.ts`, so nothing runs per request.
+5. Security headers (static CSP, HSTS, nosniff, frame-ancestors and others) and a `Link` header on HTML pages, to their Markdown version and to `llms.txt`, come from `headers()` in `next.config.ts`. There is no `proxy.ts`.
+6. Only `/.well-known/search`, `/mcp` and the results on `/search` run per request. On Vercel, the CDN keeps search answers for a day or until the next deploy.
 
 The CSP allows `'unsafe-inline'` scripts because Next.js inlines its bootstrap scripts. A nonce-based CSP would force every page to render dynamically and lose the static shell.
 

@@ -206,6 +206,36 @@ main {
 	fill: currentcolor;
 }
 
+/* Next to the repository link, and narrow enough to share the first line on a phone. */
+.site-header search {
+	flex: 0 1 12rem;
+	min-inline-size: 0;
+	margin-inline-start: auto;
+}
+
+@media (width < 30rem) {
+	.site-header search {
+		flex-basis: 8rem;
+	}
+}
+
+.search input {
+	inline-size: 100%;
+	padding-block: 0.25rem;
+	padding-inline: 0.6rem;
+	font: inherit;
+	font-size: 0.9rem;
+	color: var(--fg);
+	background: var(--surface);
+	border: 1px solid var(--border);
+	border-radius: 6px;
+}
+
+.search input:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 1px;
+}
+
 main {
 	padding-block: 1.5rem 3rem;
 }
@@ -332,6 +362,7 @@ th {
 
 	.site-header nav,
 	.repo,
+	.search,
 	.skip,
 	.pager {
 		display: none;

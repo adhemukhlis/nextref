@@ -2,13 +2,14 @@
 title: Streaming and Suspense
 description: Where to place Suspense boundaries, when loading.tsx is enough, and what streaming does to status codes
 order: 2
-updated: 2026-12-22
+updated: 2026-12-26
 ---
 
 Each `<Suspense>` is one unit of loading: its fallback ships in the shell, its content streams when ready.
 
 ## Rules
 
+- Await in the component that needs the data, not in the page: only that component leaves the shell.
 - Give independent slow regions sibling boundaries; content sharing one boundary appears together.
 - Nest boundaries only when the inner part makes no sense before the outer one.
 - Keep the main heading and hero image outside every boundary; they decide LCP.

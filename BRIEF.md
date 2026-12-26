@@ -24,7 +24,8 @@ Every direction below serves one of three things: **cover** the decisions agents
 
 - 50 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
 - `llms.txt` with a task index and page revisions, per-module packs, an installable skill, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
-- Per-page Open Graph images, JSON-LD, sitemap; every route prerendered; three runtime dependencies; no client code
+- Per-page Open Graph images, JSON-LD, sitemap; every page prerendered; three runtime dependencies; no client code
+- Search for agents (`/.well-known/search`) and people (`/search`), a read-only MCP server (`/mcp`) with its Server Card, and a WebMCP search form
 - Philosophy and constraints in README; full syllabus in [`docs/syllabus.md`](docs/syllabus.md), built from all 320 official App Router docs pages
 - Deployed on Vercel at nextcontext.vercel.app; Docker and static snapshot supported
 - CI checks the content format, constraints and snippet types; claims are still reviewed by hand
@@ -131,15 +132,14 @@ Done when the results page exists and the run is repeatable.
 ### Ongoing
 
 - On each Next.js release: run the docs inventory script, update the syllabus and the affected pages, bump `site.nextVersion`.
-- Keep the site itself an example of its rules: no experimental flags, no ignored build errors, every route static.
+- Keep the site itself an example of its rules: no experimental flags, no ignored build errors, and each route static or dynamic by what it serves.
 
 ## Not doing
 
 - Becoming a full mirror of the Next.js docs. A page exists only if it carries a decision or a rule.
 - Presenting alternatives as equals. Each decision has one recommended way; others appear only as "don't".
 - Legacy conventions: Pages Router, `middleware.ts`, the legacy segment config (`dynamic`, `revalidate`, `fetchCache`), or migration paths to the modern APIs.
-- Hosting an MCP server or any endpoint that needs POST or per-request work, because every route must stay prerendered. (Recommending the Next.js MCP server to readers is fine.)
-- Search, comments, analytics or anything else that needs client code.
+- Comments, analytics or anything else that needs client code.
 - New runtime dependencies. Tooling is written as Bun scripts using what is already installed; ask before adding anything.
 
 ## Settled
