@@ -14,7 +14,7 @@ It serves three kinds of content, all readable by people and fetchable as Markdo
 
 | Kind          | Answers                    | Shape                                                                                                              | Today                    |
 | ------------- | -------------------------- | ------------------------------------------------------------------------------------------------------------------ | ------------------------ |
-| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 50 pages                 |
+| **Reference** | What is the rule?          | Short normative page: rules, do/don't, snippet, gotchas, sources                                                   | 51 pages                 |
 | **Guide**     | How do I build X?          | Step-by-step implementation of a common feature, linking the reference pages it applies                            | 9 guides                 |
 | **Context**   | What should my agent load? | Packs sized for a context window: `llms.txt`, per-module and per-task packs, drop-in `AGENTS.md`/`CLAUDE.md` lines | task index, packs, skill |
 
@@ -22,7 +22,7 @@ Every direction below serves one of three things: **cover** the decisions agents
 
 ## Where we are
 
-- 50 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
+- 51 reference pages across 14 modules, each about 540–600 tokens, with sources and a per-page `updated` date
 - `llms.txt` with a task index and page revisions, per-module packs, an installable skill, `.md` URLs, `Accept: text/markdown`, `index.json`, `Link: rel="alternate"` headers
 - Per-page Open Graph images, JSON-LD, sitemap; every page prerendered; three runtime dependencies; no client code
 - Search for agents (`/.well-known/search`) and people (`/search`), a read-only MCP server (`/mcp`) with its Server Card, and a WebMCP search form

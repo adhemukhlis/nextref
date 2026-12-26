@@ -11,8 +11,8 @@ The syllabus follows the Constraints in the [README](../README.md#constraints): 
 |                                                                                            | Pages      | Tokens (chars ÷ 4) |
 | ------------------------------------------------------------------------------------------ | ---------- | ------------------ |
 | Official App Router docs (Getting Started, Guides, API Reference, Architecture, Community) | 320        | ~860,000           |
-| Kept as source material (`core`)                                                           | 179        | ~580,000           |
-| nextcontext today: one ~600-token page per decision (count follows the content, no quota)  | 50 drafted | ~30,000            |
+| Kept as source material (`core`)                                                           | 176        | ~580,000           |
+| nextcontext today: one ~600-token page per decision (count follows the content, no quota)  | 51 drafted | ~30,000            |
 
 The Pages Router docs (168 pages, ~350,000 tokens) are left out entirely.
 
@@ -20,9 +20,9 @@ Every official page gets one decision:
 
 | Decision | Meaning                                                                                | Pages |
 | -------- | -------------------------------------------------------------------------------------- | ----- |
-| `core`   | Source for a nextcontext reference page or guide                                       | 179   |
-| `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 27    |
-| `watch`  | Experimental; left out until it is stable                                              | 8     |
+| `core`   | Source for a nextcontext reference page or guide                                       | 176   |
+| `dont`   | Legacy or alternative way; appears only as a "don't" line pointing to the modern way   | 28    |
+| `watch`  | Experimental; left out until it is stable                                              | 10    |
 | `skip`   | Out of scope: migration and upgrades, platform adapters, niche tuning, section indexes | 106   |
 
 ## Modules
@@ -37,7 +37,7 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 | `project-structure` **(exists)**     | Folder layout, kebab-case names, colocation, private folders, shared code                                                                                                 | project-structure, src folder, public folder                                                                  |
 | `code-style` **(exists)**            | `function` over arrows, `type`, kebab-case, `@/` and `node:` imports, UUIDv7, `Intl` dates, OKLCH colors, format and import order; the Biome setup that enforces them     | installation, Biome rules                                                                                     |
 | `mental-model` **(exists)**          | Static shell, App Shell, PPR, navigation stages, dynamic by default                                                                                                       | rendering-philosophy, glossary                                                                                |
-| `environment-variables` **(exists)** | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                   | environment-variables, env                                                                                    |
+| `environment-variables` **(exists)** | Server-only vs `NEXT_PUBLIC_`, build time vs runtime, validated with Valibot at startup                                                                                   | environment-variables                                                                                         |
 | `dependencies` **(exists)**          | The allowed packages (Valibot, date-fns), `serverExternalPackages`, `transpilePackages`, bundle size                                                                      | package-bundling                                                                                              |
 
 ### 2. Routing
@@ -96,9 +96,9 @@ Ordered as a learning path: an agent or developer reading top to bottom builds a
 
 ### 8. Errors
 
-| Page                          | Decides                                                                                                                                   | Main sources                                                                   |
-| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ |
-| `error-handling` **(exists)** | Expected errors as return values, uncaught errors in `error.tsx` or `catchError`, `notFound()` with `not-found.tsx` and a real 404 status | error-handling, error.js, catchError, unstable_rethrow, not-found.js, notFound |
+| Page                          | Decides                                                                                                                                   | Main sources                                                 |
+| ----------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------ |
+| `error-handling` **(exists)** | Expected errors as return values, uncaught errors in `error.tsx` or `catchError`, `notFound()` with `not-found.tsx` and a real 404 status | error-handling, error.js, catchError, not-found.js, notFound |
 
 ### 9. Security
 

@@ -21,7 +21,6 @@
 		"fix": "biome check --fix .",
 		"format": "biome format --write .",
 		"lint": "biome check .",
-		"maintain-loop": "rm -rf node_modules/ .next/ bun.lock && bun install",
 		"next:info": "bun --bun next info 2>&1 | tail -n +2 > info.txt",
 		"size": "du -k -d 1 . | sort -nr > size.txt",
 		"start": "bun --bun server.js start",
