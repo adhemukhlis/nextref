@@ -1,10 +1,11 @@
 import Link from 'next/link'
 
 import { JsonLd } from '@/components/json-ld'
+import { PageLink } from '@/components/page-link'
 import { type Arm, type OpenArm, type Share, type Summary, evalModels, evalTasks, evalTotals, openTasks, openTotals, preferenceResults } from '@/lib/evals'
 import { absoluteUrl, site } from '@/lib/site'
 
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 const title = 'Does it help?'
@@ -197,7 +198,7 @@ export default function EvalsPage(): ReactNode {
 						{preferenceResults.map((preference) => (
 							<tr key={preference.name}>
 								<td>
-									<Link href={`/${preference.page}` as Route}>{preference.name}</Link>
+									<PageLink path={`/${preference.page}`}>{preference.name}</PageLink>
 								</td>
 								{openArms.map((arm) => (
 									<td key={arm}>{share(preference[arm])}</td>

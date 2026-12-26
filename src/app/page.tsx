@@ -1,10 +1,8 @@
-import Link from 'next/link'
-
 import { JsonLd } from '@/components/json-ld'
+import { PageLink } from '@/components/page-link'
 import { getDocs, getModuleDocs, pageCounts } from '@/lib/content'
 import { absoluteUrl, modules, site } from '@/lib/site'
 
-import type { Route } from 'next'
 import type { ReactNode } from 'react'
 
 export default function HomePage(): ReactNode {
@@ -37,13 +35,13 @@ export default function HomePage(): ReactNode {
 						className="card"
 						key={module.slug}>
 						<h2>
-							<Link href={`/${module.slug}` as Route}>{module.title}</Link>
+							<PageLink path={`/${module.slug}`}>{module.title}</PageLink>
 						</h2>
 						<p>{module.summary}</p>
 						<ul>
 							{getModuleDocs(module.slug).map((doc) => (
 								<li key={doc.slug}>
-									<Link href={doc.path as Route}>{doc.title}</Link>
+									<PageLink path={doc.path}>{doc.title}</PageLink>
 								</li>
 							))}
 						</ul>

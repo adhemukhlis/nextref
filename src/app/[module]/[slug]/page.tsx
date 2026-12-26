@@ -1,12 +1,15 @@
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
+import { Suspense } from 'react'
 
 import { JsonLd } from '@/components/json-ld'
+import { Loading } from '@/components/loading'
+import { PageLink } from '@/components/page-link'
 import { getDoc, getDocs, getModule, getSiblings } from '@/lib/content'
 import { Markdown } from '@/lib/markdown'
 import { absoluteUrl, site } from '@/lib/site'
 
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 export function generateStaticParams(): {
@@ -44,7 +47,7 @@ export async function generateMetadata({ params }: PageProps<'/[module]/[slug]'>
 	}
 }
 
-export default async function DocPage({ params }: PageProps<'/[module]/[slug]'>): Promise<ReactNode> {
+async function Article({ params }: Pick<PageProps<'/[module]/[slug]'>, 'params'>): Promise<ReactNode> {
 	const { module: moduleSlug, slug } = await params
 	const doc = getDoc(moduleSlug, slug)
 	const module = getModule(moduleSlug)
@@ -101,7 +104,7 @@ export default async function DocPage({ params }: PageProps<'/[module]/[slug]'>)
 			<nav
 				aria-label="Breadcrumb"
 				className="crumbs">
-				<Link href="/">{site.name}</Link> / <Link href={`/${module.slug}` as Route}>{module.title}</Link>
+				<Link href="/">{site.name}</Link> / <PageLink path={`/${module.slug}`}>{module.title}</PageLink>
 			</nav>
 			<h1>{doc.title}</h1>
 			<p className="lead">{doc.description}</p>
@@ -112,9 +115,18 @@ export default async function DocPage({ params }: PageProps<'/[module]/[slug]'>)
 			<nav
 				aria-label="Pagination"
 				className="pager">
-				{previous ? <Link href={previous.path as Route}>‹ {previous.title}</Link> : <span />}
-				{next ? <Link href={next.path as Route}>{next.title} ›</Link> : <span />}
+				{previous ? <PageLink path={previous.path}>‹ {previous.title}</PageLink> : <span />}
+				{next ? <PageLink path={next.path}>{next.title} ›</PageLink> : <span />}
 			</nav>
 		</article>
+	)
+}
+
+/** `params` is read under `<Suspense>`, so that every link to this route shares one prefetched App Shell. */
+export default function DocPage({ params }: PageProps<'/[module]/[slug]'>): ReactNode {
+	return (
+		<Suspense fallback={<Loading />}>
+			<Article params={params} />
+		</Suspense>
 	)
 }

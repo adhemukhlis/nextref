@@ -297,6 +297,10 @@ main {
 	max-inline-size: var(--measure);
 }
 
+.loading {
+	min-block-size: 100svh;
+}
+
 .crumbs {
 	font-size: 0.875rem;
 	color: var(--muted);

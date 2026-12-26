@@ -1,12 +1,13 @@
 import { Cascadia_Code, DM_Mono } from 'next/font/google'
 import Link from 'next/link'
 
+import { PageLink } from '@/components/page-link'
 import { SearchForm } from '@/components/search-form'
 import { searchPath } from '@/lib/search'
 import { absoluteUrl, modules, site } from '@/lib/site'
 import '@/styles/global.css'
 
-import type { Metadata, Route, Viewport } from 'next'
+import type { Metadata, Viewport } from 'next'
 import type { ReactNode } from 'react'
 
 // Self-hosted at build. DM Mono has no bold; 500 is its heaviest weight.
@@ -117,11 +118,11 @@ export default function RootLayout({ children }: { children: ReactNode }): React
 					</a>
 					<nav aria-label="Modules">
 						{modules.map((module) => (
-							<Link
-								href={`/${module.slug}` as Route}
-								key={module.slug}>
+							<PageLink
+								key={module.slug}
+								path={`/${module.slug}`}>
 								{module.title}
-							</Link>
+							</PageLink>
 						))}
 					</nav>
 				</header>

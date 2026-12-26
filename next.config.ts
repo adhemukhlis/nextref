@@ -138,7 +138,7 @@ const nextConfig: NextConfig = {
 					},
 					{
 						key: 'Permissions-Policy',
-						value: 'camera=(), microphone=(), geolocation=(), browsing-topics=()',
+						value: 'camera=(), microphone=(), geolocation=()',
 					},
 					{
 						key: 'Cross-Origin-Opener-Policy',
@@ -234,6 +234,11 @@ const nextConfig: NextConfig = {
 				})),
 			],
 			beforeFiles: [
+				// ARD clients look for the AI Catalog under this name too: https://agenticresourcediscovery.org/spec/
+				{
+					destination: '/.well-known/ai-catalog.json',
+					source: '/.well-known/ard.json',
+				},
 				{
 					destination: '/md/:module/:slug',
 					source: `/:module(${segment})/:slug(${segment})\\.md`,

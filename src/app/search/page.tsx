@@ -1,11 +1,11 @@
-import Link from 'next/link'
 import { Suspense } from 'react'
 
 import { JsonLd } from '@/components/json-ld'
+import { PageLink } from '@/components/page-link'
 import { searchDocs, searchPath } from '@/lib/search'
 import { absoluteUrl } from '@/lib/site'
 
-import type { Metadata, Route } from 'next'
+import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 export const metadata: Metadata = {
@@ -51,7 +51,7 @@ async function Results({ searchParams }: Pick<PageProps<'/search'>, 'searchParam
 			<ul className="doc-list">
 				{results.map(({ doc }) => (
 					<li key={doc.path}>
-						<Link href={doc.path as Route}>{doc.title}</Link>
+						<PageLink path={doc.path}>{doc.title}</PageLink>
 						<span>{doc.description}</span>
 						<small>
 							~{doc.tokens} tokens · <a href={doc.markdownPath}>.md</a>
