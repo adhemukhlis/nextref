@@ -240,7 +240,7 @@ export default function EvalsPage(): ReactNode {
 				<li>One model, and {openTotals.with.runs} open apps per arm: read the percentages as a direction.</li>
 				<li>We wrote the preferences, the tasks and the checks.</li>
 				<li>Each round read the site as it was that day. The second round is six runs, so a difference of one or two apps means little.</li>
-				<li>In the second round, some agents also lost time to a test server that stopped responding. We will describe the cause here later.</li>
+				<li>In the second round, some agents also lost time to a test server that stopped responding.</li>
 				<li>One app of the second round does not build: the agent ran out of time and left a test script that fails the type check.</li>
 				<li>Four agents ran at once, and some waited for a test server that the sandbox kept them from stopping. Do not read much into the times or the runs that hit the limit.</li>
 				<li>Checks read source code, not intent. Both open tasks have one shared password in an environment variable, so no app had a stored password to hash.</li>
